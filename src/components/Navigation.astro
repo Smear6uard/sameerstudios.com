@@ -1,12 +1,13 @@
 ---
 const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#products', label: 'Products' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/work', label: 'Work' },
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
 ];
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-shadow duration-300">
   <div class="max-w-6xl mx-auto px-6 py-4">
     <div class="flex items-center justify-between">
       <!-- Logo -->
@@ -19,11 +20,17 @@ const navLinks = [
         {navLinks.map((link) => (
           <a
             href={link.href}
-            class="text-sm text-brand-slate hover:text-brand-black transition-colors"
+            class="text-sm text-gray-600 hover:text-gray-900 transition-colors"
           >
             {link.label}
           </a>
         ))}
+        <a
+          href="/audit"
+          class="px-5 py-2.5 bg-teal-600 text-white text-sm font-medium rounded-full hover:bg-teal-700 transition-colors shadow-sm"
+        >
+          Free Website Audit
+        </a>
       </div>
 
       <!-- Mobile Menu Button -->
@@ -31,24 +38,34 @@ const navLinks = [
         id="mobile-menu-button"
         class="md:hidden p-2 -mr-2 hover:bg-gray-100 rounded-lg transition-colors"
         aria-label="Toggle menu"
+        aria-expanded="false"
       >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
 
     <!-- Mobile Navigation -->
-    <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2">
-      <div class="flex flex-col gap-4">
+    <div id="mobile-menu" class="hidden md:hidden">
+      <div class="pt-4 pb-6 space-y-4">
         {navLinks.map((link) => (
           <a
             href={link.href}
-            class="text-sm text-brand-slate hover:text-brand-black transition-colors"
+            class="block text-base text-gray-600 hover:text-gray-900 transition-colors py-2"
           >
             {link.label}
           </a>
         ))}
+        <a
+          href="/audit"
+          class="block w-full text-center px-5 py-3 bg-teal-600 text-white font-medium rounded-full hover:bg-teal-700 transition-colors mt-4"
+        >
+          Free Website Audit
+        </a>
       </div>
     </div>
   </div>
@@ -57,15 +74,40 @@ const navLinks = [
 <script>
   const button = document.getElementById('mobile-menu-button');
   const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+  const navbar = document.getElementById('navbar');
 
+  // Toggle mobile menu
   button?.addEventListener('click', () => {
+    const isOpen = !menu?.classList.contains('hidden');
     menu?.classList.toggle('hidden');
+    iconOpen?.classList.toggle('hidden');
+    iconClose?.classList.toggle('hidden');
+    button?.setAttribute('aria-expanded', String(!isOpen));
   });
 
   // Close menu when clicking a link
   menu?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       menu?.classList.add('hidden');
+      iconOpen?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+      button?.setAttribute('aria-expanded', 'false');
     });
+  });
+
+  // Add shadow on scroll
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY;
+
+    if (currentScroll > 10) {
+      navbar?.classList.add('shadow-md');
+    } else {
+      navbar?.classList.remove('shadow-md');
+    }
+
+    lastScroll = currentScroll;
   });
 </script>

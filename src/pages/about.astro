@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="About - Sameer Studios"
+  description="Learn about Sameer Studios, our mission, and our commitment to building beautiful digital products for local businesses."
+>
+  <Navigation />
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="py-24 md:py-32">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="max-w-3xl mx-auto text-center">
+          <h1 class="text-4xl md:text-5xl font-semibold tracking-tight mb-6">
+            Fast, Modern Websites That Get You More Customers
+          </h1>
+          <p class="text-lg text-text-muted leading-relaxed mb-8">
+            Your website should work as hard as you do. I build sites that load in under 2 seconds, look great on every device, and rank higher on Google—so you get found by the customers who matter.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <a
+              href="/#contact"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent text-white rounded-full hover:bg-accent/90 transition-colors"
+            >
+              Get Your Free Website Audit
+            </a>
+            <a
+              href="/work"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 border border-border text-primary rounded-full hover:bg-background transition-colors"
+            >
+              View My Work
+            </a>
+          </div>
+
+          <!-- Trust Line -->
+          <p class="text-sm text-text-muted">
+            Trusted by 12+ Chicago-area businesses
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="py-24 md:py-32 bg-background">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="max-w-3xl">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
+            The Journey
+          </h2>
+          <div class="w-12 h-0.5 bg-accent mb-8"></div>
+
+          <div class="space-y-6 text-lg text-text-muted leading-relaxed">
+            <p>
+              I started in tech building products for startups and enterprises. Along the way, I noticed something that bothered me: local businesses were stuck between two bad options.
+            </p>
+            <p>
+              On one side, expensive agencies charging $10,000+ for websites. On the other, cheap templates that came with zero support and looked like everyone else's site.
+            </p>
+            <p>
+              I created Sameer Studios to be the middle ground. Professional quality, fair pricing, and real support from someone who actually cares about your success. Every project gets my full attention because I believe small businesses deserve the same quality as the big guys.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guarantees Section -->
+    <section class="py-24 md:py-32">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
+          My Guarantees
+        </h2>
+        <div class="w-12 h-0.5 bg-accent mb-12"></div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- 24hr Response -->
+          <div class="space-y-4">
+            <div class="w-12 h-12 bg-background rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold">24hr Response</h3>
+            <p class="text-text-muted">
+              Always get a reply within one business day. Your questions and concerns never go unanswered.
+            </p>
+          </div>
+
+          <!-- 2-Week Delivery -->
+          <div class="space-y-4">
+            <div class="w-12 h-12 bg-background rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold">2-Week Delivery</h3>
+            <p class="text-text-muted">
+              Your site goes live in 14 days or less. No endless timelines or moving goalposts.
+            </p>
+          </div>
+
+          <!-- No Hidden Fees -->
+          <div class="space-y-4">
+            <div class="w-12 h-12 bg-background rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold">No Hidden Fees</h3>
+            <p class="text-text-muted">
+              The price quoted is the price you pay. Transparent pricing with no surprise charges.
+            </p>
+          </div>
+
+          <!-- Satisfaction Guarantee -->
+          <div class="space-y-4">
+            <div class="w-12 h-12 bg-background rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold">Satisfaction Guarantee</h3>
+            <p class="text-text-muted">
+              Not happy with the result? We'll make it right. Your satisfaction is my priority.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 md:py-32 bg-background">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
+          Let's Build Something Together
+        </h2>
+        <p class="text-lg text-text-muted mb-8 max-w-2xl mx-auto">
+          Ready to take your business to the next level? Book a free consultation and let's discuss your project.
+        </p>
+        <a
+          href="/#contact"
+          class="inline-flex items-center gap-3 px-6 py-3 bg-accent text-white rounded-full hover:bg-accent/90 transition-colors group"
+        >
+          <span>Get in Touch</span>
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

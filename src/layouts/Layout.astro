@@ -5,8 +5,8 @@ interface Props {
 }
 
 const {
-  title = "Sameer Studios - Digital Product Studio",
-  description = "Independent software studio building beautiful mobile applications. Home of Styleum, the AI-powered personal stylist app."
+  title = "Web Design for Chicago Local Businesses | Sameer Studios",
+  description = "Professional websites for Chicago businesses. Fast, mobile-friendly sites from $1,500-$4,000. You own everything — no lock-in."
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -38,12 +38,35 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
 
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Sameer Studios",
+      "description": "Professional web design for Chicago local businesses",
+      "url": "https://sameerstudios.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chicago",
+        "addressRegion": "IL",
+        "addressCountry": "US"
+      },
+      "priceRange": "$1,500 - $4,000",
+      "areaServed": {
+        "@type": "City",
+        "name": "Chicago"
+      },
+      "serviceType": ["Web Design", "Website Development"]
+    }
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-white text-brand-black font-sans antialiased">
+  <body class="bg-background text-text font-sans antialiased">
     <slot />
   </body>
 </html>
