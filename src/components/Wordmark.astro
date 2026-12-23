@@ -1,0 +1,139 @@
+---
+import Mark from './Mark.astro';
+const { large = false } = Astro.props;
+const Tag = large ? 'h1' : 'span';
+---
+
+<div class:list={['wordmark', { large }]}>
+  <Tag class="letters">
+    Sameer <span>Studios</span>
+  </Tag>
+  <span class="stamp">
+    <Mark />
+  </span>
+  {large && (
+    <div class="lens" aria-hidden="true">
+      <div class="plate">
+        <div class="letters">
+          Sameer <span>Studios</span>
+        </div>
+        <span class="stamp">
+          <Mark />
+        </span>
+      </div>
+    </div>
+  )}
+</div>
+
+<script>
+  const title = document.querySelector<HTMLElement>('.wordmark.large');
+  if (title) {
+    const lens = title.querySelector<HTMLElement>('.lens')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    function position(event: PointerEvent) {
+      if (reduced.matches) return;
+      const bounds = title!.getBoundingClientRect();
+      lens.style.setProperty('--x', event.clientX - bounds.left + 'px');
+      lens.style.setProperty('--y', event.clientY - bounds.top + 'px');
+      lens.classList.add('lit');
+    }
+    const hide = () => lens.classList.remove('lit');
+    title.addEventListener('pointermove', position);
+    title.addEventListener('pointerdown', position);
+    title.addEventListener('pointerleave', hide);
+    title.addEventListener('pointercancel', hide);
+    title.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'mouse') hide();
+    });
+    reduced.addEventListener('change', hide);
+  }
+</script>
+<style>
+  .wordmark {
+    container-type: inline-size;
+    position: relative;
+  }
+  .letters {
+    display: block;
+    white-space: nowrap;
+    font-size: 14.02cqw;
+    margin-left: -0.042em;
+    font-weight: 600;
+    letter-spacing: -0.036em;
+    font-variation-settings: 'opsz' 32;
+    line-height: 0.86;
+  }
+  .stamp {
+    position: absolute;
+    color: var(--accent);
+    top: 6%;
+    right: 0;
+    width: 5.85%;
+  }
+  @property --lens-radius {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+  .lens {
+    --overscan: max(60px, 9cqw);
+    --x: 50%;
+    --y: 50%;
+    position: absolute;
+    inset: calc(-1 * var(--overscan)) -1.8cqw;
+    clip-path: circle(var(--lens-radius, 0px) at calc(var(--x) + 1.8cqw) calc(var(--y) + var(--overscan)));
+    pointer-events: none;
+    transition: --lens-radius 220ms var(--ease);
+    background-color: var(--accent);
+    background-image:
+      linear-gradient(#ffece144 1px, transparent 1px),
+      linear-gradient(90deg, #ffece144 1px, transparent 1px);
+    background-size: 1.4rem 1.4rem;
+  }
+  .lens.lit {
+    --lens-radius: clamp(58px, 8.25cqw, 158px);
+  }
+  .plate {
+    position: absolute;
+    inset: var(--overscan) 1.8cqw;
+    border-block: 1px solid #ffffff9c;
+  }
+  .plate .letters {
+    -webkit-text-stroke: clamp(1px, 0.11cqw, 2px) white;
+    color: transparent;
+    margin-top: -1px;
+  }
+  .plate .stamp {
+    color: #fff;
+  }
+  .lens::after {
+    content: '';
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    background:
+      linear-gradient(white 0 0) center / 100% 1px no-repeat,
+      linear-gradient(white 0 0) center / 1px 100% no-repeat;
+    left: calc(var(--x) + 1.8cqw);
+    top: calc(var(--y) + var(--overscan));
+    transform: translate(-50%, -50%);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .large:has(.lit) {
+      cursor: none;
+    }
+  }
+  @media (max-width: 620px) {
+    .large .letters {
+      font-size: 26.2cqw;
+      line-height: 0.855;
+    }
+    .large .letters span {
+      display: block;
+    }
+    .large .stamp {
+      width: 11.6%;
+      top: 2.4%;
+    }
+  }
+</style>

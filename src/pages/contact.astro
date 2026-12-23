@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Inquiry from '../components/Inquiry.astro';
+---
+
+<Layout
+  title="Start a Project — Sameer Studios"
+  description="Tell Sameer about your business, your website and your timeline. Get help selecting a package or planning a redesign."
+>
+  <Inquiry />
+</Layout>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'design-lab') {
+    try {
+      const field = document.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+      const brief = sessionStorage.getItem('studio-brief');
+      if (field && !field.value && brief) field.value = brief;
+      sessionStorage.removeItem('studio-brief');
+    } catch {
+      /* Private browsing may disable storage. */
+    }
+  }
+</script>

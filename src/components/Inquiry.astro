@@ -1,0 +1,320 @@
+---
+import Arrow from './Arrow.astro';
+import { email, packages } from '../data/studio';
+interface Props {
+  audit?: boolean;
+}
+const { audit = false } = Astro.props;
+const subject = audit ? 'Free website audit' : 'New website project';
+---
+
+<div class="wrap inquiry">
+  <div class="brief">
+    <h1 class="display">{audit ? 'Free website audit' : 'Start a project'}</h1>
+    <p>
+      {audit
+        ? 'I’ll send you a five-minute video showing how your site performs on mobile, what slows it down and where to improve search visibility.'
+        : 'What do you want customers to do on your site? Tell me a little about your business and I’ll reply within one business day.'}
+    </p>
+    <a class="line-link" href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}>
+      {email} <Arrow />
+    </a>
+  </div>
+  <form data-subject={subject} data-address={email} hidden>
+    <div class="pair">
+      <label>
+        Your name
+        <input name="name" required autocomplete="name" maxlength="90" placeholder="Full name" />
+      </label>
+      <label>
+        Your email
+        <input
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          maxlength="190"
+          placeholder="you@company.com"
+        />
+      </label>
+    </div>
+    {audit ? (
+      <>
+        <label>
+          Business name
+          <input
+            name="business"
+            required
+            autocomplete="organization"
+            maxlength="120"
+            placeholder="Your business"
+          />
+        </label>
+        <label>
+          Website address
+          <input
+            name="website"
+            required
+            autocomplete="url"
+            inputmode="url"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="350"
+            placeholder="example.com"
+          />
+        </label>
+      </>
+    ) : (
+      <>
+        <label>
+          Website package
+          <select name="package">
+            <option value="">Help me choose</option>
+            {packages.map((tier) => (
+              <option value={tier.name}>
+                {tier.name} — {tier.price}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Project details
+          <textarea
+            name="message"
+            required
+            rows="4"
+            maxlength="1000"
+            placeholder="What do you do, what do you need, and when would you like to launch?"
+          ></textarea>
+        </label>
+      </>
+    )}
+    <div>
+      <div class="send">
+        <button class="button" type="submit">
+          Open email draft <Arrow />
+        </button>
+        <button class="line-link" type="submit" value="copy">
+          Copy {audit ? 'request' : 'brief'}
+        </button>
+      </div>
+      <p class="note muted">Review and send the draft in your email app, or copy it into webmail.</p>
+      <p id="message-status" role="status"></p>
+      <textarea id="draft" aria-label="Email text to copy" readonly hidden rows="6"></textarea>
+    </div>
+  </form>
+</div>
+<div class="wrap other">
+  <p>{audit ? 'Planning a new website?' : 'Already have a site?'}</p>
+  <a class="line-link" href={audit ? '/contact' : '/audit'}>
+    {audit ? 'Start a project' : 'Get a free website audit'} <Arrow />
+  </a>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-subject]')!;
+  const { address, subject } = form.dataset;
+  const status = form.querySelector<HTMLElement>('#message-status')!;
+  const draft = form.querySelector<HTMLTextAreaElement>('#draft')!;
+  const packageSelect = form.querySelector('select');
+  const requestedPackage = new URLSearchParams(location.search).get('package');
+  if (
+    packageSelect &&
+    requestedPackage &&
+    [...packageSelect.options].some((o) => o.value === requestedPackage)
+  ) {
+    packageSelect.value = requestedPackage;
+  }
+
+  function websiteUrl(raw: string) {
+    try {
+      const url = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+      if (
+        url.hostname.split('.').every(Boolean) &&
+        url.hostname.includes('.') &&
+        !url.username &&
+        !url.password
+      )
+        return url.href;
+    } catch {
+      /* Show the validation message at the website field. */
+    }
+  }
+  form.addEventListener('input', (event) => {
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+      event.target.setCustomValidity('');
+    }
+    status.textContent = '';
+    draft.hidden = true;
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    for (const field of form.querySelectorAll('input, textarea[required]')) {
+      if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) continue;
+      if (!field.value.trim()) field.setCustomValidity('Please fill out this field.');
+      else if (field.name === 'website' && !websiteUrl(field.value.trim())) {
+        field.setCustomValidity('Enter a website address such as example.com.');
+      }
+    }
+    if (!form.reportValidity()) return;
+
+    const values = new FormData(form);
+    const read = (name: string) => String(values.get(name) || '').trim();
+    const body = [
+      'Hi Sameer,',
+      '',
+      values.has('website')
+        ? `I’d like a free website audit for ${read('business')}.\n${websiteUrl(read('website'))}`
+        : `I’m interested in a website.\nPackage: ${read('package') || 'Help me choose'}\n\n${read('message')}`,
+      '',
+      read('name'),
+      read('email'),
+    ].join('\n');
+    const url = `mailto:${address}?subject=${encodeURIComponent(subject!)}&body=${encodeURIComponent(body)}`;
+    const copying = event.submitter instanceof HTMLButtonElement && event.submitter.value === 'copy';
+    if (!copying && url.length > 2000) {
+      draft.value = body;
+      draft.hidden = false;
+      draft.select();
+      status.textContent = `This draft is too long for an email link. Copy it and send it to ${address}.`;
+      return;
+    }
+    if (copying) {
+      draft.value = body;
+      try {
+        await navigator.clipboard.writeText(body);
+        status.textContent = `Copied. Paste your message into an email and send it to ${address}.`;
+      } catch {
+        draft.hidden = false;
+        draft.select();
+        status.textContent = `Copy the text below and email it to ${address}.`;
+      }
+      return;
+    }
+    status.textContent =
+      'Send the draft in your email app to finish. If it didn’t open, use the copy option.';
+    window.location.href = url;
+  });
+  form.hidden = false;
+</script>
+
+<style>
+  .inquiry {
+    display: grid;
+    grid-template-columns: 0.9fr 1fr;
+    gap: 9vw;
+    margin-block: clamp(40px, 7vw, 144px) var(--space);
+  }
+  .display {
+    font-size: clamp(66px, 8.2vw, 160px);
+    text-wrap: balance;
+  }
+  .brief p {
+    margin-block: 1.6em 1em;
+    font-size: clamp(19px, 1.55vw, 30px);
+    letter-spacing: -0.032em;
+    line-height: 1.36;
+    max-width: 38ch;
+  }
+  .brief a {
+    font-size: clamp(17px, 1.35vw, 28px);
+  }
+  form {
+    display: grid;
+    align-content: start;
+    gap: 2rem;
+    padding-top: 0.8em;
+  }
+  label {
+    display: block;
+    font-size: clamp(15px, 1.1vw, 20px);
+    font-weight: 550;
+  }
+  input,
+  select,
+  textarea {
+    display: block;
+    border: none;
+    border-bottom: 1px solid #989892;
+    margin-top: 6px;
+    padding: 0.64em 0;
+    font-weight: 440;
+    font-size: clamp(17px, 1.4vw, 28px);
+    color: var(--ink);
+    background: transparent;
+    width: 100%;
+    border-radius: 0;
+    line-height: 1.4;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    box-shadow: 0 2px var(--ink);
+    border-color: var(--ink);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #70706d;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 6em;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .pair > * {
+    min-width: 0;
+  }
+  .send,
+  .other {
+    display: flex;
+    align-items: center;
+    gap: 1.8em;
+    flex-wrap: wrap;
+  }
+  .note,
+  #message-status {
+    font-size: clamp(15px, 1.07vw, 21px);
+    letter-spacing: -0.012em;
+    margin-top: 1.25em;
+  }
+  #message-status:empty {
+    display: none;
+  }
+  .other {
+    border-top: 1px solid var(--line);
+    padding-top: 2em;
+    gap: 0.5em 2em;
+  }
+  @media (max-width: 860px) {
+    .inquiry {
+      grid-template-columns: 100%;
+      gap: 42px;
+    }
+    .display {
+      font-size: clamp(48px, 12vw, 88px);
+    }
+    .brief p {
+      margin-block: 1em 0.65em;
+    }
+    .send {
+      gap: 16px;
+    }
+  }
+  @media (max-width: 540px) {
+    form,
+    .pair {
+      grid-template-columns: 100%;
+      gap: 1.65em;
+    }
+    .send .button {
+      padding-inline: 1.1em;
+      gap: 0.65em;
+    }
+  }
+</style>

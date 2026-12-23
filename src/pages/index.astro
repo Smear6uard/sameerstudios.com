@@ -1,32 +1,83 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navigation from '../components/Navigation.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import ProblemSolution from '../components/ProblemSolution.astro';
-import PortfolioPreview from '../components/PortfolioPreview.astro';
-import HowItWorks from '../components/HowItWorks.astro';
-import Products from '../components/Products.astro';
-import Testimonials from '../components/Testimonials.astro';
-import PricingTeaser from '../components/PricingTeaser.astro';
-import FinalCTA from '../components/FinalCTA.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+import Wordmark from '../components/Wordmark.astro';
+import DesignLab from '../components/DesignLab.astro';
+import SelectedWork from '../components/SelectedWork.astro';
+import Services from '../components/Services.astro';
+import Arrow from '../components/Arrow.astro';
 ---
 
 <Layout>
-  <Navigation />
-  <main>
-    <Hero />
-    <About />
-    <ProblemSolution />
-    <PortfolioPreview />
-    <HowItWorks />
-    <Products />
-    <Testimonials />
-    <PricingTeaser />
-    <FinalCTA />
-    <Contact />
-  </main>
-  <Footer />
+  <div class="wrap">
+    <div class="masthead">
+      <Wordmark large />
+    </div>
+    <SelectedWork />
+    <DesignLab />
+    <section class="section split">
+      <h2 class="kicker">The studio</h2>
+      <div>
+        <p class="lead">
+          I’m Sameer. I design and build websites for small businesses and startups. You work with me from
+          the first sketch to the day your site goes live.
+        </p>
+        <a class="line-link" href="/about">
+          About the studio <Arrow />
+        </a>
+      </div>
+    </section>
+    <Services />
+    <a class="audit" href="/audit">
+      <div>
+        <h2>Already have a website?</h2>
+        <p>Get a free five-minute video review from Sameer.</p>
+      </div>
+      <Arrow />
+    </a>
+  </div>
 </Layout>
+<style>
+  .masthead {
+    margin-top: clamp(24px, 2vw, 44px);
+  }
+  .lead {
+    max-width: 36ch;
+    text-wrap: pretty;
+  }
+  .line-link {
+    margin-top: 1.8em;
+  }
+  .audit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    border-radius: var(--radius);
+    background: var(--accent);
+    padding: clamp(24px, 4vw, 78px);
+  }
+  .audit h2 {
+    font-size: clamp(28px, 4.3vw, 86px);
+    font-weight: 560;
+    line-height: 1.04;
+    letter-spacing: -0.046em;
+  }
+  .audit p {
+    margin-top: 0.85em;
+    line-height: 1.35;
+    font-size: clamp(16px, 1.5vw, 28px);
+  }
+  .audit :global(svg) {
+    font-size: clamp(30px, 5vw, 96px);
+    transition: transform 260ms var(--ease);
+  }
+  .audit:hover :global(svg) {
+    transform: translate(4px, -4px);
+  }
+  @media (max-width: 620px) {
+    .audit {
+      align-items: flex-start;
+      gap: 6px;
+    }
+  }
+</style>

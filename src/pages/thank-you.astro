@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import { email } from '../data/studio';
+---
+
+<Layout title="Thank You — Sameer Studios" noindex>
+  <div class="wrap page-head">
+    <h1 class="display">Thank you.</h1>
+    <p>
+      Once you send your email to <a href={`mailto:${email}`}>{email}</a>, I’ll reply within one business
+      day.
+    </p>
+  </div>
+  <div class="wrap">
+    <a class="button" href="/">
+      Back home <Arrow />
+    </a>
+  </div>
+</Layout>

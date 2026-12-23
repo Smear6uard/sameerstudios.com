@@ -1,0 +1,148 @@
+---
+import { numberLabel } from '../data/projects';
+import Arrow from './Arrow.astro';
+import { packages } from '../data/studio';
+
+const services = [
+  {
+    id: 'design',
+    name: 'Web design',
+    text: 'We map out what customers need to find, then I design the pages around that path. You’ll see the layout on a phone and desktop before I start building.',
+  },
+  {
+    id: 'development',
+    name: 'Development',
+    text: 'I build the site and connect the parts your business depends on, from contact forms and calendars to checkout and your customer database.',
+  },
+  {
+    id: 'seo',
+    name: 'Search & site care',
+    text: 'I set up page titles, search previews and analytics at launch. Monthly care covers backups, updates and small edits as your business changes.',
+  },
+];
+---
+
+<section class="services section" id="services">
+  <div class="intro">
+    <h2 class="kicker">Services</h2>
+    <p class="muted">Websites from {packages[0].price}</p>
+    <a class="line-link" href="/services">
+      Services & pricing <Arrow />
+    </a>
+  </div>
+  <div>
+    {services.map((service, i) => (
+      <details id={service.id}>
+        <summary>
+          <small aria-hidden="true">{numberLabel(i + 1)}</small> {service.name}{' '}
+          <span aria-hidden="true"></span>
+        </summary>
+        <p>{service.text}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+    margin-bottom: clamp(22px, 2vw, 40px);
+  }
+  .kicker {
+    margin-right: auto;
+  }
+  .muted {
+    font-size: 0.95em;
+  }
+  details {
+    --index: clamp(42px, 6.4vw, 122px);
+    position: relative;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    margin-top: -1px;
+    padding-inline: clamp(16px, 2.5vw, 48px);
+    background: var(--paper);
+    transition: background 190ms;
+  }
+  details:not(:last-child) {
+    padding-bottom: var(--radius);
+    margin-bottom: calc(-1 * var(--radius));
+  }
+  .services summary {
+    gap: 0;
+    font-size: clamp(25px, 4vw, 82px);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    padding-block: 0.72em;
+    font-weight: 520;
+  }
+  summary:focus-visible {
+    outline-offset: -1px;
+  }
+  small {
+    width: var(--index);
+    font:
+      500 clamp(14px, 1.22vw, 23px)/1 Inter,
+      sans-serif;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  summary span {
+    margin-left: auto;
+  }
+  details[open] summary span,
+  summary:hover span {
+    color: inherit;
+  }
+  details p {
+    margin-left: var(--index);
+    color: var(--ink);
+    padding-bottom: 2em;
+    max-width: 47ch;
+  }
+  details[open],
+  details:has(summary:focus-visible) {
+    background: var(--accent);
+  }
+  @media (hover: hover) {
+    details:hover {
+      background: var(--accent);
+    }
+  }
+  @media (max-width: 640px) {
+    .intro {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 5px 8px;
+    }
+    .muted {
+      grid-column: 1;
+      font-size: 14px;
+    }
+    .line-link {
+      grid-column: 2;
+      grid-row: 1/3;
+      justify-self: end;
+    }
+    .services summary {
+      font-size: clamp(20px, 6.3vw, 32px);
+      padding-block: 1em;
+    }
+    details {
+      --index: clamp(29px, 8.6vw, 45px);
+    }
+    details p {
+      margin-left: 0;
+    }
+  }
+  @media (max-width: 360px) {
+    .intro {
+      display: block;
+    }
+    .muted {
+      margin-top: 12px;
+    }
+  }
+</style>

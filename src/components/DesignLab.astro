@@ -1,0 +1,565 @@
+---
+import LabPreview from './LabPreview.astro';
+import Arrow from './Arrow.astro';
+const directions = [
+  { name: 'Kinetic', detail: 'Big type, high contrast' },
+  { name: 'Editorial', detail: 'Quiet, spacious layouts' },
+  { name: 'Playful', detail: 'Illustration and color' },
+];
+---
+
+<section id="lab" class="lab section" tabindex="-1" aria-labelledby="lab-title" hidden>
+  <div class="setup">
+    <h2 id="lab-title">Design lab</h2>
+    <p>Try your business name in three different homepage designs.</p>
+    <label class="name">
+      Business name
+      <input
+        id="business-name"
+        type="text"
+        maxlength="42"
+        placeholder="Northline"
+        name="business"
+        autocomplete="organization"
+        spellcheck="false"
+      />
+    </label>
+    <fieldset class="directions">
+      <legend class="sr-only">Choose a design direction</legend>
+      {directions.map(({ name, detail }, i) => (
+        <label>
+          <input type="radio" class="sr-only" name="direction" value={name} checked={i === 0} />
+          <span class="sample" aria-hidden="true">
+            Aa
+          </span>
+          <span>
+            {name}
+            <small>{detail}</small>
+          </span>
+          <span class="radio-dot" aria-hidden="true"></span>
+        </label>
+      ))}
+    </fieldset>
+  </div>
+  <div class="workspace">
+    <div class="bar">
+      <span>Drag to compare</span>
+      <fieldset class="devices">
+        <legend class="sr-only">Preview width</legend>
+        <label title="Desktop preview">
+          <input type="radio" class="sr-only" name="device" aria-label="Desktop preview" value="desktop" />
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            aria-hidden="true"
+          >
+            <rect x="2" y="3.5" width="20" height="14" rx="2" />
+            <path d="M12 18v3m-5 0h10" />
+          </svg>
+        </label>
+        <label title="Mobile preview">
+          <input type="radio" class="sr-only" name="device" aria-label="Mobile preview" value="mobile" />
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            aria-hidden="true"
+          >
+            <rect x="6" y="1.5" width="12" height="21" rx="2.5" />
+            <path d="M10.5 19.4h3" />
+          </svg>
+        </label>
+      </fieldset>
+    </div>
+    <LabPreview />
+    <div class="compare">
+      <button type="button" data-value="0">
+        Wireframe
+      </button>
+      <input type="range" min="0" max="100" value="100" aria-label="Reveal finished design" />
+      <button type="button" data-value="100">
+        Finished
+      </button>
+    </div>
+  </div>
+  <a class="button choose" href="/contact?from=design-lab">
+    Use this direction <Arrow />
+  </a>
+</section>
+
+<script>
+  const lab = document.querySelector<HTMLElement>('#lab')!;
+  const name = lab.querySelector<HTMLInputElement>('#business-name')!;
+  const view = lab.querySelector<HTMLElement>('.viewport')!;
+  const devices = [...lab.querySelectorAll<HTMLInputElement>('[name=device]')];
+  const choices = [...lab.querySelectorAll<HTMLInputElement>('[name=direction]')];
+  const designs = [...lab.querySelectorAll<HTMLElement>('.design')];
+
+  // Each drawing uses the same layout and fitted text as its finished version.
+  const plans = designs.map((design) => {
+    const plan = design.cloneNode(true) as HTMLElement;
+    plan.classList.add('drawing');
+    design.after(plan);
+    return plan;
+  });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = matchMedia('(max-width: 700px)');
+  let direction = 0;
+  let animation: Animation | undefined;
+
+  // Use the rendered lettering, including fallback fonts, to fit long business names.
+  function fit() {
+    const plan = plans[direction].querySelector<HTMLElement>('.brand')!;
+    const type = designs[direction].querySelector<HTMLElement>('.brand')!;
+    fitType(type);
+    plan.style.cssText = type.style.cssText;
+  }
+  function fitType(type: HTMLElement) {
+    const box = designs[direction].querySelector<HTMLElement>('.type-box')!;
+    type.style.removeProperty('font-size');
+    let high = parseFloat(getComputedStyle(type).fontSize);
+    if (!box.clientHeight || (type.offsetHeight <= box.clientHeight && type.scrollWidth <= box.clientWidth))
+      return;
+    let low = 6;
+    while (high - low > 1) {
+      const size = (low + high) / 2;
+      type.style.fontSize = size + 'px';
+      if (type.offsetHeight > box.clientHeight || type.scrollWidth > box.clientWidth) high = size;
+      else low = size;
+    }
+    type.style.fontSize = low + 'px';
+  }
+  function renderName() {
+    const value = name.value.trim() || name.placeholder;
+    const brand = designs[direction].querySelector<HTMLElement>('.brand')!;
+    brand.textContent = value;
+    plans[direction].querySelector('.brand')!.textContent = value;
+    brand.style.overflowWrap = /\S{19}/.test(value) ? 'anywhere' : 'normal';
+    view.setAttribute('aria-label', choices[direction].value + ' layout for ' + value);
+    fit();
+  }
+  function resize() {
+    view.classList.toggle('phone', devices[1].checked);
+    fit();
+  }
+  function select(index: number) {
+    animation?.cancel();
+    plans.forEach((plan, i) => (plan.hidden = index !== i));
+    const previous = designs[direction];
+    direction = index;
+    const active = designs[index];
+    designs.forEach((design) => {
+      design.hidden = design !== previous && design !== active;
+      design.style.zIndex = design === active ? '1' : '0';
+    });
+    renderName();
+    if (reduced.matches || reveal.value !== '100') {
+      previous.hidden = true;
+      return;
+    }
+    animation = active.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], {
+      duration: 360,
+      easing: 'cubic-bezier(.25,.74,.2,1)',
+    });
+    animation.onfinish = () => {
+      if (previous !== designs[direction]) previous.hidden = true;
+    };
+  }
+  lab.hidden = false;
+  function defaultDevice() {
+    devices[phone.matches ? 1 : 0].checked = true;
+    resize();
+  }
+  defaultDevice();
+  phone.addEventListener('change', defaultDevice);
+  renderName();
+  // Stop controlling the reveal as soon as the visitor takes over.
+  const reveal = lab.querySelector<HTMLInputElement>('.compare input')!;
+  function show(percent: number) {
+    reveal.value = String(percent);
+    view.style.setProperty('--finished', reveal.value + '%');
+    view.classList.toggle('split-view', Number(reveal.value) > 0 && Number(reveal.value) < 100);
+    reveal.setAttribute('aria-valuetext', reveal.value + '% finished');
+  }
+  function stopIntro() {
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
+    cancelAnimationFrame(frame);
+  }
+  let frame = 0;
+  function onScroll() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const { top, height } = view.getBoundingClientRect();
+      const distance = Math.min(innerHeight * 0.55, height * 0.9);
+      const progress = (innerHeight - top - height * 0.08) / distance;
+      show(reduced.matches ? 100 : Math.min(100, Math.max(0, Math.round(progress * 100))));
+      if (reveal.value === '100') stopIntro();
+    });
+  }
+  if (!reduced.matches && location.hash !== '#lab') {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  }
+  function takeOver(event?: Event) {
+    if (event && !(event.target as Element).closest('label, input, button, a')) return;
+    stopIntro();
+    show(100);
+    lab.removeEventListener('pointerdown', takeOver);
+    lab.removeEventListener('focusin', takeOver);
+  }
+  // Dragging across the preview mirrors the keyboard-accessible range input.
+  function scrub(event: PointerEvent) {
+    const { left, width } = view.getBoundingClientRect();
+    show(Math.round((100 * (event.clientX - left)) / width));
+  }
+  // Wait for a horizontal gesture on touch so a vertical page scroll keeps its position.
+  let touchStart: PointerEvent | undefined;
+  view.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    view.setPointerCapture(event.pointerId);
+    touchStart = event.pointerType === 'touch' ? event : undefined;
+    if (touchStart) return;
+    takeOver();
+    scrub(event);
+  });
+  view.addEventListener('pointermove', (event) => {
+    if (!event.isPrimary || !view.hasPointerCapture(event.pointerId)) return;
+    if (touchStart) {
+      const dx = Math.abs(touchStart.clientX - event.clientX);
+      if (dx < 6 || dx < Math.abs(touchStart.clientY - event.clientY)) return;
+      touchStart = undefined;
+      takeOver();
+    }
+    scrub(event);
+  });
+  view.addEventListener('pointerup', (event) => {
+    if (event.pointerId === touchStart?.pointerId) {
+      takeOver();
+      scrub(event);
+    }
+  });
+  view.addEventListener('lostpointercapture', () => {
+    touchStart = undefined;
+  });
+  lab.addEventListener('pointerdown', takeOver);
+  lab.addEventListener('focusin', takeOver);
+  reveal.addEventListener('input', () => show(Number(reveal.value)));
+  lab.querySelectorAll<HTMLButtonElement>('.compare button').forEach((button) => {
+    button.addEventListener('click', () => show(Number(button.dataset.value)));
+  });
+  name.addEventListener('input', renderName);
+  choices.forEach((control, index) => control.addEventListener('change', () => select(index)));
+  devices.forEach((control) => control.addEventListener('change', resize));
+  // Browsers can restore form values after the module runs on back navigation.
+  window.addEventListener('pageshow', () => {
+    const selected = choices.findIndex((input) => input.checked);
+    if (selected >= 0 && selected !== direction) select(selected);
+    show(Number(reveal.value));
+    resize();
+    renderName();
+  });
+  new ResizeObserver(fit).observe(view);
+  document.fonts.ready.then(fit);
+  document.fonts.addEventListener('loadingdone', fit);
+  const flower = lab.querySelector<SVGSVGElement>('.flower')!;
+  const resetEyes = () => flower.style.removeProperty('--look');
+  lab.addEventListener('pointermove', (event) => {
+    if (direction !== 2 || reduced.matches) return;
+    const rect = flower.getBoundingClientRect();
+    const x = event.clientX - rect.left - rect.width / 2;
+    const y = event.clientY - rect.top - rect.height / 2;
+    const distance = Math.max(Math.hypot(x, y), 24);
+    flower.style.setProperty('--look', `translate(${(10 * x) / distance}px,${(12 * y) / distance}px)`);
+  });
+  lab.addEventListener('pointerleave', resetEyes);
+  lab.querySelector('.choose')!.addEventListener('click', () => {
+    const company = name.value.trim();
+    const brief = `I’d like to explore the ${choices[direction].value} direction${company ? ' for ' + company : ''}.\n\n`;
+    try {
+      sessionStorage.setItem('studio-brief', brief);
+    } catch {
+      /* The contact link works without storage. */
+    }
+  });
+</script>
+
+<style>
+  @font-face {
+    font-family: Anton;
+    src: url('/fonts/anton.woff2') format('woff2');
+    font-display: swap;
+  }
+  @font-face {
+    font-family: Shrikhand;
+    src: url('/fonts/shrikhand.woff2') format('woff2');
+    font-display: swap;
+  }
+  .lab {
+    color: var(--paper);
+    background: #181816;
+    border-radius: var(--radius);
+    padding: clamp(24px, 3.3vw, 70px);
+    display: grid;
+    grid-template-columns: minmax(245px, 26%) 1fr;
+    gap: clamp(22px, 2vw, 40px) 4vw;
+    align-content: center;
+    scroll-margin-top: 2vw;
+  }
+  h2 {
+    font-size: clamp(42px, 4.05vw, 86px);
+    font-weight: 550;
+    line-height: 1;
+    letter-spacing: -0.055em;
+  }
+  p {
+    font-size: clamp(16px, 1.35vw, 26px);
+    line-height: 1.38;
+    max-width: 28ch;
+    margin-top: 1em;
+    color: #cccac5;
+  }
+  .name {
+    display: block;
+    color: #cbc9c3;
+    font-size: clamp(15px, 1.05vw, 22px);
+    margin-top: 2em;
+  }
+  .name input {
+    width: 100%;
+    display: block;
+    border-bottom: 1px solid #696963;
+    border-radius: 0;
+    background: transparent;
+    color: white;
+    padding-block: 0.35em;
+    font-size: clamp(23px, 2vw, 38px);
+    letter-spacing: -0.035em;
+  }
+  .name input::placeholder {
+    color: #a8a8a3;
+  }
+  .name input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .directions {
+    display: grid;
+    gap: 5px;
+    margin-top: 1.5em;
+    min-width: 0;
+  }
+  fieldset label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    min-height: 44px;
+    gap: 0.85em;
+    border-radius: 9px;
+    color: var(--paper);
+    transition: background 140ms;
+  }
+  fieldset label:hover {
+    background: #292927;
+  }
+  fieldset label:has(:focus-visible) {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+  .directions label {
+    padding: 0.5em 0.65em;
+    border: 1px solid transparent;
+    font-weight: 520;
+    line-height: 1.25;
+  }
+  .directions label:has(:checked) {
+    border-color: #65655f;
+    background: #30302c;
+  }
+  small {
+    font-weight: 420;
+    display: block;
+    color: #c6c6c1;
+    font-size: clamp(13px, 1vw, 19px);
+    margin-top: 4px;
+  }
+  .sample {
+    display: grid;
+    place-content: center;
+    color: white;
+    background: #db290e;
+    font:
+      1.52em/1.1 Anton,
+      sans-serif;
+    width: 1.74em;
+    aspect-ratio: 1;
+    border-radius: 5px;
+    flex: none;
+  }
+  label:nth-of-type(2) .sample {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #473527;
+    background: #efe5cf;
+  }
+  label:nth-of-type(3) .sample {
+    font-family: Shrikhand, serif;
+    color: #332bb9;
+    background: #ffbcdc;
+  }
+  .radio-dot {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #92928e;
+    margin-left: auto;
+    flex: none;
+  }
+  :checked ~ .radio-dot {
+    border: 4px solid var(--accent);
+    background: white;
+  }
+  .choose {
+    background: var(--paper);
+    color: var(--ink);
+    justify-content: space-between;
+    align-self: end;
+  }
+  .choose:hover {
+    background: var(--accent);
+  }
+  .workspace {
+    grid-area: 1/2/3;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-size: clamp(15px, 1.12vw, 20px);
+  }
+  .devices {
+    display: flex;
+    gap: 3px;
+  }
+  .devices label {
+    width: 46px;
+    justify-content: center;
+    color: #bcbbb5;
+  }
+  .devices label:has(:checked) {
+    color: white;
+    background: #40403b;
+  }
+  .compare {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    font-size: clamp(14px, 1.05vw, 20px);
+    margin-top: 8px;
+  }
+  .compare button {
+    color: var(--paper);
+    min-height: 44px;
+  }
+  .compare button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .compare input {
+    width: 100%;
+    min-width: 50px;
+    appearance: none;
+    height: 44px;
+    cursor: ew-resize;
+    background: linear-gradient(#85857e 0 0) center / 100% 2px no-repeat;
+  }
+  .compare input::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 5px solid var(--paper);
+  }
+  .compare input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 5px solid var(--paper);
+  }
+  @media (max-width: 1000px) {
+    .sample {
+      font-size: 1.38em;
+    }
+    .directions small {
+      display: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .lab {
+      grid-template-columns: 100%;
+      gap: 16px;
+      padding: clamp(16px, 4vw, 32px);
+    }
+    .workspace {
+      grid-area: auto;
+    }
+    h2 {
+      font-size: 36px;
+    }
+    p {
+      margin-top: 0.4em;
+      max-width: 40ch;
+    }
+    .name {
+      margin-top: 1em;
+    }
+    .name input {
+      font-size: 19px;
+    }
+    .directions {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 1em;
+      gap: 4px;
+    }
+    .directions label {
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+      padding: 6px 3px;
+    }
+    .radio-dot {
+      display: none;
+    }
+    .bar {
+      margin-bottom: 0.5em;
+      font-size: 14px;
+    }
+    .compare {
+      font-size: 13px;
+      gap: 10px;
+      margin-block: 2px -10px;
+    }
+  }
+  @media (max-width: 360px) {
+    .directions label {
+      font-size: 12px;
+    }
+  }
+</style>

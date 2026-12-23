@@ -1,158 +1,120 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navigation from '../components/Navigation.astro';
-import Footer from '../components/Footer.astro';
+import StudioCard from '../components/StudioCard.astro';
+import Arrow from '../components/Arrow.astro';
+import { numberLabel } from '../data/projects';
+
+const steps = [
+  [
+    'Start with a customer',
+    'Tell me about the last person who hired you. What did they ask? What almost stopped them? We’ll use that conversation to decide what goes on the site.',
+  ],
+  [
+    'Review the design',
+    'I’ll share a page plan and a first design. We’ll look at it together on a phone and a laptop, then revise the words and layout before I build the rest.',
+  ],
+  [
+    'Try the site',
+    'You’ll get a private preview. We’ll walk through the steps a customer would take, from finding a service to sending an inquiry or placing an order.',
+  ],
+  [
+    'Launch and hand over',
+    'I’ll connect your domain, check the live site and show you how to make edits. You keep the files and accounts, and I’m available for ongoing care.',
+  ],
+];
 ---
 
 <Layout
-  title="About - Sameer Studios"
-  description="Learn about Sameer Studios, our mission, and our commitment to building beautiful digital products for local businesses."
+  title="The Studio — Sameer Studios"
+  description="Meet Sameer, the Chicago web designer and developer behind Sameer Studios. See how an idea becomes a working website."
 >
-  <Navigation />
-  <main class="pt-20">
-    <!-- Hero Section -->
-    <section class="py-24 md:py-32">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="max-w-3xl mx-auto text-center">
-          <h1 class="text-4xl md:text-5xl font-semibold tracking-tight mb-6">
-            Fast, Modern Websites That Get You More Customers
-          </h1>
-          <p class="text-lg text-text-muted leading-relaxed mb-8">
-            Your website should work as hard as you do. I build sites that load in under 2 seconds, look great on every device, and rank higher on Google—so you get found by the customers who matter.
-          </p>
-
-          <!-- CTAs -->
-          <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <a
-              href="/#contact"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent text-white rounded-full hover:bg-accent/90 transition-colors"
-            >
-              Get Your Free Website Audit
-            </a>
-            <a
-              href="/work"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3 border border-border text-primary rounded-full hover:bg-background transition-colors"
-            >
-              View My Work
-            </a>
-          </div>
-
-          <!-- Trust Line -->
-          <p class="text-sm text-text-muted">
-            Trusted by 12+ Chicago-area businesses
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Story Section -->
-    <section class="py-24 md:py-32 bg-background">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="max-w-3xl">
-          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
-            The Journey
-          </h2>
-          <div class="w-12 h-0.5 bg-accent mb-8"></div>
-
-          <div class="space-y-6 text-lg text-text-muted leading-relaxed">
-            <p>
-              I started in tech building products for startups and enterprises. Along the way, I noticed something that bothered me: local businesses were stuck between two bad options.
-            </p>
-            <p>
-              On one side, expensive agencies charging $10,000+ for websites. On the other, cheap templates that came with zero support and looked like everyone else's site.
-            </p>
-            <p>
-              I created Sameer Studios to be the middle ground. Professional quality, fair pricing, and real support from someone who actually cares about your success. Every project gets my full attention because I believe small businesses deserve the same quality as the big guys.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Guarantees Section -->
-    <section class="py-24 md:py-32">
-      <div class="max-w-6xl mx-auto px-6">
-        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
-          My Guarantees
-        </h2>
-        <div class="w-12 h-0.5 bg-accent mb-12"></div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <!-- 24hr Response -->
-          <div class="space-y-4">
-            <div class="w-12 h-12 bg-background rounded-xl flex items-center justify-center">
-              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <h3 class="text-lg font-semibold">24hr Response</h3>
-            <p class="text-text-muted">
-              Always get a reply within one business day. Your questions and concerns never go unanswered.
-            </p>
-          </div>
-
-          <!-- 2-Week Delivery -->
-          <div class="space-y-4">
-            <div class="w-12 h-12 bg-background rounded-xl flex items-center justify-center">
-              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <h3 class="text-lg font-semibold">2-Week Delivery</h3>
-            <p class="text-text-muted">
-              Your site goes live in 14 days or less. No endless timelines or moving goalposts.
-            </p>
-          </div>
-
-          <!-- No Hidden Fees -->
-          <div class="space-y-4">
-            <div class="w-12 h-12 bg-background rounded-xl flex items-center justify-center">
-              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <h3 class="text-lg font-semibold">No Hidden Fees</h3>
-            <p class="text-text-muted">
-              The price quoted is the price you pay. Transparent pricing with no surprise charges.
-            </p>
-          </div>
-
-          <!-- Satisfaction Guarantee -->
-          <div class="space-y-4">
-            <div class="w-12 h-12 bg-background rounded-xl flex items-center justify-center">
-              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-              </svg>
-            </div>
-            <h3 class="text-lg font-semibold">Satisfaction Guarantee</h3>
-            <p class="text-text-muted">
-              Not happy with the result? We'll make it right. Your satisfaction is my priority.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="py-24 md:py-32 bg-background">
-      <div class="max-w-6xl mx-auto px-6 text-center">
-        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
-          Let's Build Something Together
-        </h2>
-        <p class="text-lg text-text-muted mb-8 max-w-2xl mx-auto">
-          Ready to take your business to the next level? Book a free consultation and let's discuss your project.
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display">The studio</h1>
+    </header>
+    <div class="about">
+      <StudioCard />
+      <div>
+        <h2 class="lead">Hi, I’m Sameer. I run a one-person web studio in Chicago.</h2>
+        <p>
+          I started Sameer Studios for business owners who want to work directly with the person building
+          their website. When you send a question or a sketch, it comes to me.
         </p>
-        <a
-          href="/#contact"
-          class="inline-flex items-center gap-3 px-6 py-3 bg-accent text-white rounded-full hover:bg-accent/90 transition-colors group"
-        >
-          <span>Get in Touch</span>
-          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-          </svg>
+        <p>
+          I handle design, code and launch. I work with businesses across the US and reply within one
+          business day.
+        </p>
+        <a class="line-link" href="/contact">
+          Start a project <Arrow />
         </a>
       </div>
+    </div>
+    <section class="section split">
+      <h2 class="kicker">How we’ll work together</h2>
+      <ol>
+        {steps.map(([name, detail], i) => (
+          <li>
+            <span class="muted">{numberLabel(i + 1)}</span>
+            <div>
+              <h3>{name}</h3>
+              <p>{detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
-  </main>
-  <Footer />
+    <a class="line-link" href="/services">
+      Compare website packages <Arrow />
+    </a>
+  </div>
 </Layout>
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 1.22fr 1fr;
+    gap: 6vw;
+    align-items: center;
+  }
+  .about p,
+  li p {
+    margin-top: 1em;
+    color: var(--muted);
+    font-size: clamp(17px, 1.42vw, 27px);
+    max-width: 52ch;
+    line-height: 1.45;
+  }
+  .about .line-link {
+    margin-top: 1.6em;
+  }
+  li {
+    display: flex;
+    gap: clamp(20px, 3vw, 56px);
+    padding-block: 2.1em;
+    border-bottom: 1px solid var(--line);
+  }
+  li:first-child {
+    padding-top: 0;
+  }
+  li span {
+    margin-top: 0.45em;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font-weight: 530;
+    font-size: clamp(25px, 2.5vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  .split {
+    margin-bottom: 3em;
+  }
+  @media (max-width: 850px) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .lead {
+      max-width: 26ch;
+    }
+  }
+</style>

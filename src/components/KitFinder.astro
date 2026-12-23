@@ -1,0 +1,170 @@
+---
+const kits = [
+  {
+    label: 'Rain',
+    name: 'Storm Shell',
+    color: 'Vermilion',
+    detail: 'A packable outer layer with a fitted hood for long runs in the rain.',
+  },
+  {
+    label: 'Cold',
+    name: 'Thermal Vest',
+    color: 'Graphite',
+    detail: 'Light quilting holds warmth close to your core and leaves your arms free.',
+  },
+  {
+    label: 'Heat',
+    name: 'Air Tee',
+    color: 'Glacier',
+    detail: 'Fine mesh and flat seams keep the fabric light against your skin on hot days.',
+  },
+];
+---
+
+<section class="finder" aria-labelledby="finder-title">
+  <div class="choices">
+    <div class="badge">
+      <svg viewBox="0 0 94 56" fill="currentColor" width="43" aria-hidden="true">
+        <path d="M0 54 39 2h15L15 54zm22 0L61 2h15L37 54zm22 0L79 7l3.6 15L59 54zm22 0 18-24 6 24z" />
+      </svg>
+      Strata / Run kit
+    </div>
+    <h2 id="finder-title">
+      What’s it like
+      <br />
+      out there?
+    </h2>
+    <fieldset>
+      <legend class="sr-only">Select running conditions</legend>
+      {kits.map((kit, i) => (
+        <label>
+          <input class="sr-only" type="radio" name="weather" value={i} checked={i === 0} />
+          {kit.label}
+        </label>
+      ))}
+    </fieldset>
+    <div class="description" aria-live="polite">
+      {kits.map((kit) => (
+        <div>
+          <h3>
+            {kit.name} <span>/ {kit.color}</span>
+          </h3>
+          <p>{kit.detail}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="window">
+    <img src="/images/strata-kit.webp" alt="Strata running gear" width="2172" height="724" />
+  </div>
+</section>
+<style>
+  .finder {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #ebebe9;
+    align-items: center;
+  }
+  .choices {
+    padding: clamp(28px, 5vw, 100px);
+  }
+  .badge {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-weight: 680;
+    font-size: 16px;
+  }
+  h2 {
+    font-size: clamp(40px, 5vw, 96px);
+    letter-spacing: -0.045em;
+    line-height: 0.99;
+    font-weight: 640;
+    margin-block: 0.9em 0.52em;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45em;
+  }
+  label {
+    padding: 0.72em 1.45em;
+    font-size: clamp(15px, 1.15vw, 22px);
+    border-radius: 99px;
+    cursor: pointer;
+    border: 1px solid #acaca8;
+  }
+  label:has(:checked) {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  label:has(:focus-visible) {
+    outline: 3px solid #2955da;
+    outline-offset: 3px;
+  }
+  .description {
+    margin-top: 2em;
+    display: grid;
+    max-width: 34ch;
+  }
+  .description div {
+    grid-area: 1/1;
+    visibility: hidden;
+  }
+  h3 {
+    font-weight: 650;
+    font-size: 1.15em;
+  }
+  h3 span {
+    font-weight: 460;
+    color: #626260;
+  }
+  p {
+    margin-top: 0.35em;
+  }
+  .window {
+    width: 86%;
+    justify-self: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  img {
+    max-width: none;
+    width: 300%;
+  }
+  .finder:has(input[value='1']:checked) img {
+    transform: translateX(-33.3333%);
+  }
+  .finder:has(input[value='2']:checked) img {
+    transform: translateX(-66.6667%);
+  }
+  .finder:has(input[value='0']:checked) .description div:first-child,
+  .finder:has(input[value='1']:checked) .description div:nth-child(2),
+  .finder:has(input[value='2']:checked) .description div:last-child {
+    visibility: visible;
+  }
+  @media (max-width: 760px) {
+    .finder {
+      grid-template-columns: 100%;
+    }
+    .window {
+      width: 72%;
+      margin-bottom: 24px;
+    }
+    .choices {
+      padding: 24px 20px 12px;
+    }
+    h2 {
+      margin-block: 0.68em 0.5em;
+    }
+    .description {
+      margin-top: 1.4em;
+    }
+    label {
+      padding-inline: clamp(14px, 4vw, 24px);
+    }
+  }
+</style>

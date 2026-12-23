@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "wrangler pages dev dist --ip 127.0.0.1 --port 4322",
     "astro": "astro"
   },
   "dependencies": {

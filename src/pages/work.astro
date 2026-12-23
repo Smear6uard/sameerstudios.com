@@ -1,120 +1,38 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Navigation from '../components/Navigation.astro';
-import Footer from '../components/Footer.astro';
-import CaseStudyCard from '../components/CaseStudyCard.astro';
-
-const caseStudies = [
-  {
-    title: "E-commerce Platform Redesign",
-    industry: "E-commerce",
-    problem: "A leading online retailer was struggling with high cart abandonment rates and poor mobile conversion. Their legacy platform couldn't keep up with modern user expectations.",
-    solution: "We redesigned the entire shopping experience with a mobile-first approach, streamlined checkout flow, and implemented smart product recommendations powered by user behavior data.",
-    results: [
-      { value: "58%", metric: "Increase in mobile conversions" },
-      { value: "34%", metric: "Reduction in cart abandonment" },
-      { value: "2.1x", metric: "Revenue growth" },
-    ],
-    liveUrl: "#",
-  },
-  {
-    title: "Healthcare Patient Portal",
-    industry: "Healthcare",
-    problem: "A regional healthcare network needed to modernize patient interactions. Their outdated system led to frustrated patients and overwhelmed administrative staff.",
-    solution: "We built a comprehensive patient portal enabling online scheduling, secure messaging with providers, prescription management, and telehealth integration.",
-    results: [
-      { value: "89%", metric: "Patient satisfaction score" },
-      { value: "45%", metric: "Reduction in phone calls" },
-      { value: "3min", metric: "Average booking time" },
-    ],
-    liveUrl: "#",
-  },
-  {
-    title: "SaaS Analytics Dashboard",
-    industry: "SaaS",
-    problem: "A B2B software company's analytics dashboard was underutilized. Users found it overwhelming and often exported data to spreadsheets for analysis.",
-    solution: "We redesigned the dashboard with customizable widgets, intuitive data visualization, automated insights, and collaborative features for team analysis.",
-    results: [
-      { value: "72%", metric: "Improvement in engagement" },
-      { value: "4.8", metric: "App store rating" },
-      { value: "91%", metric: "Feature adoption rate" },
-    ],
-    liveUrl: "#",
-  },
-  {
-    title: "Fintech Mobile Banking App",
-    industry: "Finance",
-    problem: "A digital-first bank needed a mobile app that could compete with established players while maintaining strict security and compliance requirements.",
-    solution: "We developed a secure, intuitive mobile banking experience featuring biometric authentication, real-time notifications, spending insights, and seamless money transfers.",
-    results: [
-      { value: "120K", metric: "New accounts in 6 months" },
-      { value: "4.9", metric: "App store rating" },
-      { value: "67%", metric: "Daily active users" },
-    ],
-    liveUrl: "#",
-  },
-];
+import ProjectCover from '../components/ProjectCover.astro';
+import { projects } from '../data/projects';
 ---
 
 <Layout
-  title="Our Work - Sameer Studios"
-  description="Explore our portfolio of digital products and case studies. See how we've helped businesses transform their digital presence."
+  title="Selected Work — Sameer Studios"
+  description="Explore a trail running storefront concept, a personal stylist waitlist and a product website for a Chicago dispatch platform."
 >
-  <Navigation />
-  <main>
-    <!-- Hero Section -->
-    <section class="pt-32 pb-16 md:pt-40 md:pb-24">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="max-w-3xl">
-          <h1 class="text-4xl md:text-5xl font-semibold tracking-tight mb-6">
-            Our Work
-          </h1>
-          <div class="w-12 h-0.5 bg-accent mb-6"></div>
-          <p class="text-lg text-text-muted leading-relaxed">
-            We partner with forward-thinking companies to build digital products that drive real business results. Here's a selection of our recent work.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Case Studies Section -->
-    <section class="pb-24 md:pb-32">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="space-y-12">
-          {caseStudies.map((study) => (
-            <CaseStudyCard
-              title={study.title}
-              industry={study.industry}
-              problem={study.problem}
-              solution={study.solution}
-              results={study.results}
-              liveUrl={study.liveUrl}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="py-24 md:py-32 bg-background">
-      <div class="max-w-6xl mx-auto px-6 text-center">
-        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
-          Ready to start your project?
-        </h2>
-        <p class="text-text-muted mb-8 max-w-2xl mx-auto">
-          Let's discuss how we can help transform your digital presence and drive measurable results for your business.
-        </p>
-        <a
-          href="/#contact"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-full font-medium hover:bg-accent/90 transition-colors"
-        >
-          Get in Touch
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
-    </section>
-  </main>
-  <Footer />
+  <div class="wrap">
+    <div class="page-head">
+      <h1 class="display">Selected work</h1>
+    </div>
+    <div class="index">
+      {projects.map((project, i) => (
+        <article id={project.slug}>
+          <h2 class="sr-only">{project.name}</h2>
+          <ProjectCover project={project} priority={i === 0} />
+          <p>{project.intro}</p>
+        </article>
+      ))}
+    </div>
+  </div>
 </Layout>
+<style>
+  .index {
+    display: grid;
+    gap: clamp(46px, 6vw, 120px);
+  }
+  article p {
+    font-size: clamp(18px, 1.65vw, 34px);
+    margin-top: 0.9em;
+    line-height: 1.25;
+    letter-spacing: -0.036em;
+    text-wrap: pretty;
+  }
+</style>

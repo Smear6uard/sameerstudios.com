@@ -1,0 +1,461 @@
+<div class="mat">
+  <div class="viewport" role="img" aria-label="Kinetic layout for Northline">
+    <div class="design kinetic" aria-hidden="true">
+      <img src="/images/velocity.webp" width="1902" height="827" alt="" fetchpriority="low" />
+      <div class="stripe" />
+      <span class="index">[ 01 — 03 ]</span>
+      <div class="type-box">
+        <div class="brand" dir="auto"></div>
+      </div>
+      <span class="tagline">Move on your own terms.</span>
+    </div>
+    <div class="design editorial" aria-hidden="true" hidden>
+      <span class="chapter">N° 02</span>
+      <div class="arch">
+        <i></i>
+        <i></i>
+        <i></i>
+      </div>
+      <div class="type-box">
+        <div class="brand" dir="auto"></div>
+      </div>
+      <div class="tagline">A study in space & light</div>
+      <img src="/images/atelier.webp" width="1122" height="1402" alt="" fetchpriority="low" />
+    </div>
+    <div class="design playful" aria-hidden="true" hidden>
+      <div class="rays"></div>
+      <div class="type-box">
+        <div class="brand" dir="auto"></div>
+      </div>
+      <div class="tagline">Good things grow here.</div>
+      <svg class="flower" viewBox="0 0 400 400" fill="#ffe24d" stroke="#16151c" stroke-width="5">
+        <g class="petals">
+          {Array.from({ length: 12 }, (_, i) => (
+            <ellipse rx="41" ry="92" cx="200" cy="103" transform={`rotate(${i * 30} 200 200)`} />
+          ))}
+        </g>
+        <circle cx="200" cy="200" r="111" fill="#fff9e8" />
+        <g transform="rotate(12 200 200)" fill="#fff">
+          {[166, 234].map((x) => (
+            <g>
+              <ellipse cx={x} cy="173" rx="30" ry="44" />
+              <g class="pupil" stroke="none">
+                <ellipse cx={x} cy="173" rx="16" ry="25" fill="#16151c" />
+                <circle cx={x - 5} cy="162" r="5" />
+              </g>
+            </g>
+          ))}
+          <path
+            d="M145 227Q200 307 255 227 M135 233l17-12M248 221l17 12"
+            stroke-width="7"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <ellipse fill="#ff927d" stroke="none" cx="125" cy="213" rx="14" ry="8" />
+          <ellipse fill="#ff927d" stroke="none" cx="275" cy="213" rx="14" ry="8" />
+        </g>
+      </svg>
+      <svg class="spark" viewBox="0 0 70 70" aria-hidden="true">
+        <path fill="currentColor" d="M35 0Q36 34 70 35 36 36 35 70 34 36 0 35 34 34 35 0" />
+      </svg>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mat {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+    border-radius: 10px;
+    overflow: hidden;
+    background:
+      radial-gradient(#ffffff25 1px, transparent 1px) center / 14px 14px,
+      #252522;
+  }
+  .viewport {
+    cursor: ew-resize;
+    touch-action: pan-y pinch-zoom;
+    -webkit-user-select: none;
+    position: relative;
+    isolation: isolate;
+    width: 100cqw;
+    aspect-ratio: 1.72;
+    container-type: inline-size;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+  .viewport.phone {
+    width: min(35cqw, 395px);
+    aspect-ratio: 0.57;
+    border-radius: 22px;
+    outline: 3px solid #5f5f5a;
+  }
+  .design {
+    isolation: isolate;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    user-select: none;
+    container-type: inline-size;
+    font-size: 1.55cqw;
+  }
+  .design img {
+    pointer-events: none;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+  .design.drawing {
+    clip-path: inset(0 0 0 var(--finished, 100%));
+    z-index: 2;
+    background-color: #f6f3e9;
+    color: #2f363f;
+    pointer-events: none;
+    background-image:
+      linear-gradient(#7667521a 1px, transparent 1px),
+      linear-gradient(90deg, #7667521a 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .design.drawing::before,
+  .drawing .rays {
+    display: none;
+  }
+  .drawing .brand {
+    color: transparent;
+    -webkit-text-stroke: clamp(0.8px, 0.16cqw, 2px) #2f363f;
+  }
+  .drawing .type-box {
+    outline: 1px dashed #c64921aa;
+    outline-offset: 1cqw;
+  }
+  .drawing img {
+    opacity: 0;
+  }
+  .drawing img,
+  .drawing .flower,
+  .drawing .arch,
+  .drawing .stripe {
+    outline: 1px solid #35353388;
+    outline-offset: 1cqw;
+  }
+  .drawing.kinetic::after,
+  .drawing.editorial::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid #35353388;
+    background:
+      linear-gradient(
+        to top left,
+        transparent calc(50% - 0.5px),
+        #35353355 50%,
+        transparent calc(50% + 0.5px)
+      ),
+      linear-gradient(
+        to top right,
+        transparent calc(50% - 0.5px),
+        #35353355 50%,
+        transparent calc(50% + 0.5px)
+      );
+  }
+  .drawing.editorial::after {
+    inset: 3% 0 3% 51%;
+  }
+  .phone .drawing.editorial::after {
+    inset: 47% 5% 3%;
+  }
+  .drawing .flower,
+  .drawing .flower * {
+    fill: #f6f3e9;
+    stroke: #2f363f;
+    stroke-width: 2px;
+  }
+  .viewport.split-view::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    inset-block: 0;
+    left: var(--finished, 100%);
+    width: 2px;
+    background: var(--accent);
+    pointer-events: none;
+  }
+  .type-box {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .brand {
+    text-wrap: balance;
+    overflow-wrap: normal;
+    line-height: 1;
+  }
+  .tagline {
+    position: absolute;
+  }
+  .kinetic {
+    background: #9e2216;
+    color: #fcf5e5;
+    text-transform: uppercase;
+  }
+  .kinetic img {
+    object-position: 76% 50%;
+  }
+  .kinetic::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #0006, transparent 50%);
+  }
+  .stripe {
+    position: absolute;
+    left: 6%;
+    top: 8%;
+    width: 6.5%;
+    height: 6%;
+    transform: skew(-26deg);
+    background: repeating-linear-gradient(90deg, currentColor 0 18%, transparent 18% 27%);
+  }
+  .index {
+    position: absolute;
+    top: 8%;
+    right: 5%;
+    font-family: monospace;
+    letter-spacing: 0;
+  }
+  .kinetic .type-box {
+    left: 5%;
+    width: 89%;
+    bottom: 16%;
+    height: 60%;
+    justify-content: flex-end;
+  }
+  .kinetic .brand {
+    font:
+      400 17.4cqw/0.99 Anton,
+      Impact,
+      sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .kinetic .tagline {
+    left: 5.5%;
+    bottom: 7%;
+    font-weight: 610;
+    letter-spacing: 0.08em;
+  }
+  .editorial {
+    background: #f3edde;
+    color: #3c2f23;
+    text-align: center;
+    font-family: Georgia, serif;
+  }
+  .editorial img {
+    width: 49%;
+    left: 51%;
+    height: 94%;
+    top: 3%;
+    object-position: 50% 60%;
+  }
+  .chapter {
+    position: absolute;
+    top: 5%;
+    left: 4%;
+    font-style: italic;
+  }
+  .arch {
+    width: 7.5%;
+    aspect-ratio: 1;
+    position: absolute;
+    top: 18%;
+    left: 22%;
+    display: flex;
+  }
+  .arch i {
+    width: 72%;
+    height: 100%;
+    border: 1px solid currentColor;
+    border-radius: 999px 999px 0 0;
+    flex: none;
+  }
+  .arch i + i {
+    margin-left: -58%;
+  }
+  .editorial .type-box {
+    width: 45%;
+    height: 45%;
+    left: 3%;
+    top: 33%;
+  }
+  .editorial .brand {
+    font-size: 9cqw;
+    line-height: 1.04;
+    letter-spacing: -0.064em;
+    font-weight: 400;
+  }
+  .editorial .tagline {
+    bottom: 9%;
+    width: 51%;
+    font-style: italic;
+    font-size: 1.27em;
+  }
+  .playful {
+    background: #ffc3de;
+    color: #3023aa;
+  }
+  .playful .type-box {
+    left: 5%;
+    width: 53%;
+    height: 58%;
+    top: 16%;
+    transform: rotate(-5deg);
+  }
+  .playful .brand {
+    font:
+      400 13cqw/1 Shrikhand,
+      Georgia,
+      serif;
+    letter-spacing: -0.06em;
+  }
+  .playful .tagline {
+    font-weight: 670;
+    font-size: 1.45em;
+    left: 6%;
+    bottom: 11%;
+    letter-spacing: -0.04em;
+  }
+  .flower {
+    position: absolute;
+    width: 40%;
+    top: 15%;
+    right: 2%;
+    overflow: visible;
+  }
+  .pupil {
+    transform: var(--look, translate(0, 0));
+  }
+  .petals {
+    transform-origin: center;
+    transition: transform 850ms var(--ease);
+  }
+  .flower:hover .petals {
+    transform: rotate(50deg);
+  }
+  .spark {
+    position: absolute;
+    width: 6%;
+    left: 50%;
+    top: 10%;
+  }
+  .rays {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background: repeating-conic-gradient(
+      from 20deg at 80% 50%,
+      #ff9dcc 0deg 11deg,
+      transparent 11deg 22.5deg
+    );
+  }
+  .phone .design {
+    font-size: 3.6cqw;
+  }
+  .phone .stripe {
+    width: 15%;
+    height: 4%;
+    left: 9%;
+    top: 5%;
+  }
+  .phone .index {
+    top: 5%;
+    right: 8%;
+  }
+  .phone .kinetic img {
+    object-position: 73% center;
+  }
+  .phone .kinetic .brand {
+    font-size: 25cqw;
+  }
+  .phone .kinetic .type-box {
+    bottom: 14%;
+    left: 7%;
+    width: 86%;
+    height: 45%;
+  }
+  .phone .kinetic .tagline {
+    left: 7%;
+  }
+  .phone .editorial img {
+    top: 47%;
+    left: 5%;
+    width: 90%;
+    height: 50%;
+  }
+  .phone .chapter {
+    left: 7%;
+  }
+  .phone .arch {
+    top: 5%;
+    left: 45%;
+    width: 10%;
+  }
+  .phone .editorial .type-box {
+    width: 88%;
+    left: 6%;
+    height: 22%;
+    top: 13%;
+  }
+  .phone .editorial .brand {
+    font-size: 17cqw;
+  }
+  .phone .editorial .tagline {
+    top: 36%;
+    width: 100%;
+  }
+  .phone .playful .type-box {
+    left: 8%;
+    width: 84%;
+    height: 29%;
+    top: 7%;
+    text-align: center;
+  }
+  .phone .playful .brand {
+    font-size: 19cqw;
+  }
+  .phone .playful .tagline {
+    font-size: 1.15em;
+    bottom: 6%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+  .phone .flower {
+    width: 80%;
+    top: 39%;
+    right: 10%;
+  }
+  .phone .spark {
+    width: 9%;
+    top: 38%;
+    left: 10%;
+  }
+  @media (max-width: 1000px) {
+    .viewport.phone {
+      width: 43cqw;
+    }
+  }
+  @media (max-width: 860px) {
+    .mat {
+      min-height: min(81vw, 386px);
+    }
+    .viewport.phone {
+      width: min(52cqw, 200px);
+    }
+  }
+</style>

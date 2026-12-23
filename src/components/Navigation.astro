@@ -1,113 +1,346 @@
 ---
-const navLinks = [
-  { href: '/work', label: 'Work' },
-  { href: '/services', label: 'Services' },
-  { href: '/about', label: 'About' },
-  { href: '/#contact', label: 'Contact' },
-];
+import Mark from './Mark.astro';
+import Arrow from './Arrow.astro';
+import { navigation } from '../data/studio';
+
+const path = Astro.url.pathname;
 ---
 
-<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-shadow duration-300">
-  <div class="max-w-6xl mx-auto px-6 py-4">
-    <div class="flex items-center justify-between">
-      <!-- Logo -->
-      <a href="/" class="text-lg font-semibold tracking-tight hover:opacity-70 transition-opacity">
-        SAMEER STUDIOS
-      </a>
-
-      <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center gap-8">
-        {navLinks.map((link) => (
-          <a
-            href={link.href}
-            class="text-sm text-gray-600 hover:text-gray-900 transition-colors"
-          >
-            {link.label}
-          </a>
-        ))}
-        <a
-          href="/audit"
-          class="px-5 py-2.5 bg-teal-600 text-white text-sm font-medium rounded-full hover:bg-teal-700 transition-colors shadow-sm"
-        >
-          Free Website Audit
-        </a>
-      </div>
-
-      <!-- Mobile Menu Button -->
-      <button
-        id="mobile-menu-button"
-        class="md:hidden p-2 -mr-2 hover:bg-gray-100 rounded-lg transition-colors"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-      >
-        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Navigation -->
-    <div id="mobile-menu" class="hidden md:hidden">
-      <div class="pt-4 pb-6 space-y-4">
-        {navLinks.map((link) => (
-          <a
-            href={link.href}
-            class="block text-base text-gray-600 hover:text-gray-900 transition-colors py-2"
-          >
-            {link.label}
-          </a>
-        ))}
-        <a
-          href="/audit"
-          class="block w-full text-center px-5 py-3 bg-teal-600 text-white font-medium rounded-full hover:bg-teal-700 transition-colors mt-4"
-        >
-          Free Website Audit
-        </a>
-      </div>
-    </div>
+<header class="wrap site-header" id="top">
+  <a href="/" class="monogram" aria-label="Sameer Studios home">
+    <Mark />
+  </a>
+  <div class="location">
+    <svg
+      class="clock"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path id="hour" d="M12 12V6.5" />
+      <path id="minute" d="M12 13V4" />
+    </svg>
+    Chicago, IL <time id="local-time"></time>
   </div>
-</nav>
-
+  <a class="lab-link" href="/#lab">
+    <svg aria-hidden="true" width="27" height="22" viewBox="0 0 27 22">
+      <rect x="1" y="4" width="12" height="17" rx="2" transform="rotate(-12 7 12)" fill="#99acfe" />
+      <rect x="7" y="2" width="12" height="17" rx="2" fill="#ffd643" />
+      <rect x="14" y="2" width="12" height="17" rx="2" transform="rotate(12 20 10)" fill="#ff4b15" />
+    </svg>
+    Design lab
+  </a>
+  <button type="button" class="toggle" aria-controls="navigation" aria-label="Menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+  </button>
+  <nav id="navigation" aria-label="Main">
+    {navigation.map(({ label, href }) => (
+      <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>
+        {label}
+      </a>
+    ))}
+    <a class="mobile-only" href="/audit">
+      Free website audit
+    </a>
+  </nav>
+  <a class="button header-cta" href="/contact">
+    <span class="wide-name">Start a project</span>
+    <span class="short-name">Contact</span> <Arrow />
+  </a>
+</header>
 <script>
-  const button = document.getElementById('mobile-menu-button');
-  const menu = document.getElementById('mobile-menu');
-  const iconOpen = document.getElementById('menu-icon-open');
-  const iconClose = document.getElementById('menu-icon-close');
-  const navbar = document.getElementById('navbar');
-
-  // Toggle mobile menu
-  button?.addEventListener('click', () => {
-    const isOpen = !menu?.classList.contains('hidden');
-    menu?.classList.toggle('hidden');
-    iconOpen?.classList.toggle('hidden');
-    iconClose?.classList.toggle('hidden');
-    button?.setAttribute('aria-expanded', String(!isOpen));
+  const time = document.querySelector<HTMLTimeElement>('#local-time')!;
+  const clock = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Chicago',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
   });
+  function tick() {
+    const now = new Date();
+    time.dateTime = now.toISOString();
+    time.textContent = clock.format(now);
+    const parts = clock.formatToParts(now);
+    const hour = Number(parts.find((p) => p.type === 'hour')?.value);
+    const minute = now.getUTCMinutes();
+    document.querySelector('#hour')?.setAttribute('transform', `rotate(${hour * 30 + minute / 2} 12 12)`);
+    document.querySelector('#minute')?.setAttribute('transform', `rotate(${minute * 6} 12 12)`);
+    setTimeout(tick, (60 - now.getSeconds()) * 1000);
+  }
+  tick();
 
-  // Close menu when clicking a link
-  menu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      menu?.classList.add('hidden');
-      iconOpen?.classList.remove('hidden');
-      iconClose?.classList.add('hidden');
-      button?.setAttribute('aria-expanded', 'false');
+  const header = document.querySelector('.site-header')!;
+  const toggle = header.querySelector('button')!;
+  function setMenu(open: boolean) {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    // WebKit can skip links on Tab. Keep the expanded navigation in the tab sequence.
+    header.querySelectorAll('nav a').forEach((link) => {
+      if (open) link.setAttribute('tabindex', '0');
+      else link.removeAttribute('tabindex');
     });
-  });
-
-  // Add shadow on scroll
-  let lastScroll = 0;
-  window.addEventListener('scroll', () => {
-    const currentScroll = window.scrollY;
-
-    if (currentScroll > 10) {
-      navbar?.classList.add('shadow-md');
-    } else {
-      navbar?.classList.remove('shadow-md');
+  }
+  toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
     }
-
-    lastScroll = currentScroll;
   });
+  for (const type of ['click', 'focusin']) {
+    document.addEventListener(type, (event) => {
+      if (toggle.getAttribute('aria-expanded') === 'true' && !header.contains(event.target as Node)) {
+        setMenu(false);
+      }
+    });
+  }
+  header.querySelector('.lab-link')?.addEventListener('click', () => setMenu(false));
+  window.matchMedia('(max-width: 720px)').addEventListener('change', () => setMenu(false));
 </script>
+<style>
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    position: relative;
+    padding-block: clamp(20px, 1.85vw, 36px);
+    font-size: clamp(15px, 1.12vw, 19px);
+    font-weight: 510;
+    letter-spacing: -0.03em;
+    z-index: 5;
+  }
+  .monogram {
+    display: grid;
+    align-items: center;
+    width: clamp(45px, 3.8vw, 56px);
+    height: 44px;
+  }
+  .monogram {
+    transition: color 200ms;
+  }
+  .monogram :global(.mark) {
+    min-width: 0;
+  }
+  .monogram:hover {
+    color: var(--accent);
+  }
+  .lab-link {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    justify-self: end;
+    margin-right: clamp(190px, 15vw, 270px);
+    min-height: 44px;
+  }
+  .lab-link rect {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transition: transform 260ms var(--ease);
+  }
+  .lab-link rect:first-child {
+    transform: rotate(-12deg);
+  }
+  .lab-link rect:last-child {
+    transform: rotate(12deg);
+  }
+  .lab-link:hover rect:first-child {
+    transform: rotate(-28deg) translateX(-2px);
+  }
+  .lab-link:hover rect:last-child {
+    transform: rotate(28deg) translateX(2px);
+  }
+  .short-name {
+    display: none;
+  }
+  @media (max-width: 940px) and (min-width: 721px) {
+    .site-header {
+      grid-template-columns: 1fr auto 1fr auto;
+      column-gap: 24px;
+    }
+    .site-header .header-cta {
+      grid-column: 4;
+    }
+    .lab-link {
+      margin-right: 0;
+    }
+  }
+  .location {
+    display: flex;
+    align-items: center;
+    gap: 0.48em;
+    position: absolute;
+    left: 11%;
+    font-size: 0.94em;
+  }
+  .clock {
+    width: 1.16em;
+  }
+  time {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .header-cta {
+    grid-row: 1;
+    grid-column: 3;
+    justify-self: end;
+  }
+  nav {
+    display: flex;
+    gap: clamp(24px, 2.35vw, 48px);
+    grid-column: 2;
+    grid-row: 1;
+  }
+  nav a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  nav .mobile-only,
+  .toggle {
+    display: none;
+  }
+  @media (scripting: none) {
+    .clock,
+    .lab-link {
+      display: none;
+    }
+  }
+  @media (max-width: 980px) {
+    .location {
+      display: none;
+    }
+  }
+  @media (max-width: 720px) {
+    .site-header {
+      grid-template-columns: 1fr auto auto;
+      padding-block: 14px;
+    }
+    .monogram {
+      width: 40px;
+      grid-row: 1;
+      grid-column: 1;
+    }
+    .lab-link {
+      grid-column: 1;
+      justify-self: start;
+      margin: 0 0 0 58px;
+      font-size: 14px;
+      gap: 6px;
+    }
+    .lab-link svg {
+      width: 20px;
+    }
+    .header-cta .wide-name {
+      display: none;
+    }
+    .header-cta .short-name {
+      display: inline;
+    }
+    .header-cta {
+      grid-column: 2;
+      font-size: 14px;
+      min-height: 42px;
+      padding-inline: 18px;
+      gap: 12px;
+    }
+    @media (max-width: 370px) {
+      .lab-link {
+        margin-left: 48px;
+      }
+      .lab-link svg {
+        display: none;
+      }
+      .site-header .header-cta {
+        padding-inline: 12px;
+        gap: 6px;
+      }
+    }
+    .toggle {
+      grid-column: 3;
+      grid-row: 1;
+      display: grid;
+      align-content: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      gap: 6px;
+      margin: 0 -9px 0 10px;
+    }
+    .toggle span {
+      background: currentColor;
+      height: 2px;
+      width: 24px;
+      transition: transform 180ms var(--ease);
+    }
+    .toggle[aria-expanded='true'] span:first-child {
+      transform: translateY(4px) rotate(45deg);
+    }
+    .toggle[aria-expanded='true'] span:last-child {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+    nav {
+      position: absolute;
+      inset: 100% calc(-1 * var(--gutter)) auto;
+      grid-column: auto;
+      grid-row: auto;
+      display: none;
+      background: var(--paper);
+      padding: 10px var(--gutter) 26px;
+      box-shadow: 0 36px 36px -24px #0002;
+    }
+    nav a {
+      font-size: 26px;
+      padding-block: 12px;
+      border-top: 1px solid var(--line);
+    }
+    nav .mobile-only {
+      display: flex;
+    }
+    .toggle[aria-expanded='true'] + nav {
+      display: block;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .toggle[aria-expanded='true'] + nav {
+        animation: menu 180ms var(--ease);
+      }
+    }
+    @media (scripting: none) {
+      .toggle {
+        display: none;
+      }
+      nav {
+        position: static;
+        display: flex;
+        grid-row: 2;
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        padding: 0;
+        box-shadow: none;
+      }
+      nav a {
+        font-size: 16px;
+        border: none;
+      }
+      nav .mobile-only {
+        display: none;
+      }
+    }
+    @keyframes menu {
+      from {
+        transform: translateY(-5px);
+        opacity: 0;
+      }
+    }
+  }
+</style>

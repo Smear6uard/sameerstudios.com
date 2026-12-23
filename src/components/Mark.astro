@@ -1,0 +1,35 @@
+---
+// Reuse the favicon paths for the full-size, animated signature.
+import icon from '../../public/favicon.svg?raw';
+---
+
+<span
+  class="mark"
+  aria-hidden="true"
+  set:html={icon.replace('stroke="#ff4b15"', 'stroke="currentColor"')}
+/>
+<style>
+  .mark,
+  .mark :global(svg) {
+    display: block;
+    width: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.monogram:hover) .mark :global(path),
+    :global(.large > .stamp) .mark :global(path) {
+      stroke-dasharray: 180;
+      animation: draw 620ms var(--ease) backwards;
+    }
+    .mark :global(path:nth-child(2)) {
+      animation-delay: 55ms;
+    }
+    .mark :global(path:nth-child(3)) {
+      animation-delay: 110ms;
+    }
+    @keyframes draw {
+      from {
+        stroke-dashoffset: 180;
+      }
+    }
+  }
+</style>

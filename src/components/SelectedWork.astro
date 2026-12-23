@@ -1,0 +1,225 @@
+---
+import Arrow from './Arrow.astro';
+import ProjectCover from './ProjectCover.astro';
+import { projects, numberLabel } from '../data/projects';
+---
+
+<section id="work" aria-labelledby="work-heading" aria-roledescription="carousel">
+  <div class="intro">
+    <p>
+      Independent web design and development
+      <br class="break" /> studio based in Chicago.
+    </p>
+    <div class="controls">
+      <h2 id="work-heading">
+        <a href="/work">Selected work</a>
+      </h2>
+      <span class="count" aria-hidden="true">
+        <span id="current">01</span> / {numberLabel(projects.length)}
+      </span>
+      <div class="actions">
+        <button type="button" class="circle-button" aria-label="Previous project">
+          <Arrow direction="left" />
+        </button>
+        <button type="button" class="circle-button" aria-label="Next project">
+          <Arrow direction="right" />
+        </button>
+      </div>
+    </div>
+  </div>
+  <span class="sr-only" id="project-status" role="status"></span>
+  <div class="frame">
+    <div class="stage">
+      {projects.map((project, i) => (
+        <div
+          class="slide"
+          data-name={project.name}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${projects.length}`}
+          inert={i !== 0}
+        >
+          <ProjectCover project={project} priority={i === 0} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const gallery = document.querySelector('#work')!;
+  const stage = gallery.querySelector<HTMLElement>('.stage')!;
+  const slides = [...stage.querySelectorAll<HTMLElement>('.slide')];
+  const [previous, next] = gallery.querySelectorAll('button');
+  const counter = gallery.querySelector('#current')!;
+  const status = gallery.querySelector('#project-status')!;
+  let current = 0;
+
+  function change(direction: number) {
+    const from = slides[current];
+    const wasFocused = from.contains(document.activeElement);
+    current = (current + direction + slides.length) % slides.length;
+    const to = slides[current];
+    slides.forEach((slide) => slide.classList.toggle('outgoing', slide === from));
+    from.inert = true;
+    to.inert = false;
+    counter.textContent = String(current + 1).padStart(2, '0');
+    status.textContent = `${to.dataset.name}, ${current + 1} of ${slides.length}`;
+    if (wasFocused) to.querySelector('a')?.focus({ preventScroll: true });
+  }
+  previous.addEventListener('click', () => change(-1));
+  next.addEventListener('click', () => change(1));
+  gallery.addEventListener('keydown', (event) => {
+    if (!(event instanceof KeyboardEvent) || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      change(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+
+  let start: { x: number; y: number } | undefined;
+  let swiped = false;
+  stage.addEventListener('pointerdown', (event) => {
+    swiped = false;
+    start = event.isPrimary && event.button === 0 ? { x: event.clientX, y: event.clientY } : undefined;
+  });
+  stage.addEventListener('pointercancel', () => {
+    start = undefined;
+  });
+  stage.addEventListener('pointerup', (event) => {
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = undefined;
+    swiped = Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy);
+    if (swiped && Math.abs(dx) > 44) change(dx < 0 ? 1 : -1);
+  });
+  stage.addEventListener(
+    'click',
+    (event) => {
+      if (swiped && event.detail > 0) event.preventDefault();
+    },
+    true,
+  );
+</script>
+<style>
+  .intro,
+  .controls,
+  .actions {
+    display: flex;
+    align-items: center;
+  }
+  .intro {
+    justify-content: space-between;
+    margin: clamp(24px, 2.4vw, 54px) 0 clamp(26px, 2.35vw, 50px);
+    gap: 24px;
+  }
+  .intro p {
+    line-height: 1.18;
+    font-size: clamp(20px, 1.72vw, 34px);
+    letter-spacing: -0.027em;
+    font-weight: 480;
+    font-variation-settings: 'opsz' 28;
+  }
+  .controls {
+    gap: clamp(20px, 1.75vw, 34px);
+    font-weight: 510;
+    letter-spacing: -0.03em;
+    font-size: clamp(15px, 1.17vw, 22px);
+  }
+  h2 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .count {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    font-size: 0.91em;
+    word-spacing: 0.13em;
+  }
+  #current {
+    color: var(--ink);
+  }
+  .actions {
+    gap: 0.48em;
+  }
+  @media (scripting: none) {
+    .controls .count,
+    .controls .actions {
+      display: none;
+    }
+  }
+  /* The picture grows out to the margins as the masthead passes. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 572px) and (max-width: 2193px) {
+      .frame {
+        padding: 2.5vw var(--gutter);
+        margin: -2.5vw calc(-1 * var(--gutter));
+        overflow: clip;
+        pointer-events: none;
+      }
+      .stage {
+        pointer-events: auto;
+        animation: bleed linear both;
+        animation-timeline: scroll(root);
+        animation-range: 10px 26vw;
+      }
+      @keyframes bleed {
+        to {
+          transform: scale(calc(100 / 93));
+        }
+      }
+    }
+  }
+  .stage {
+    display: grid;
+    isolation: isolate;
+    touch-action: pan-y pinch-zoom;
+  }
+  .slide {
+    grid-area: 1/1;
+    min-width: 0;
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+    /* Sum the fading layers so the page never flashes through. */
+    mix-blend-mode: plus-lighter;
+    transition: opacity 360ms var(--ease);
+  }
+  .slide.outgoing {
+    z-index: 1;
+  }
+  .slide:not([inert]) {
+    opacity: 1;
+    z-index: 2;
+    pointer-events: auto;
+  }
+  @media (max-width: 790px) {
+    .intro {
+      flex-direction: column;
+      align-items: start;
+      gap: 32px;
+      margin-bottom: 14px;
+    }
+    .controls {
+      width: 100%;
+      gap: 16px;
+    }
+    .count {
+      margin-left: auto;
+    }
+  }
+  @media (max-width: 425px) {
+    .intro p {
+      font-size: clamp(16px, 4.7vw, 19px);
+    }
+    .break {
+      display: none;
+    }
+    .controls {
+      gap: 10px;
+    }
+    .actions {
+      gap: 5px;
+    }
+  }
+</style>

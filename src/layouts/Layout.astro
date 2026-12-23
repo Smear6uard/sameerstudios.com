@@ -1,87 +1,66 @@
 ---
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/site.css';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
+  image?: string;
 }
 
 const {
-  title = "Web Design for Chicago Local Businesses | Sameer Studios",
-  description = "Professional websites for Chicago businesses. Fast, mobile-friendly sites from $1,500-$4,000. You own everything — no lock-in."
+  title = 'Sameer Studios — Web Design & Development in Chicago',
+  description = 'An independent Chicago studio designing and building custom websites for small businesses and startups. Explore the work, compare packages and start a project.',
+  noindex = false,
+  image = '/images/share.jpg',
 } = Astro.props;
-
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Sameer Studios',
+  description: 'Web design and development studio',
+  url: Astro.site,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Chicago',
+    addressRegion: 'IL',
+    addressCountry: 'US',
+  },
+  serviceType: ['Web Design', 'Website Development', 'UI/UX Design'],
+};
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f5" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
-
-    <!-- Primary Meta Tags -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
-    <meta name="title" content={title} />
     <meta name="description" content={description} />
-
-    <!-- Open Graph / Facebook -->
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="Sameer Studios" />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-
-    <!-- JSON-LD Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Sameer Studios",
-      "description": "Professional web design for Chicago local businesses",
-      "url": "https://sameerstudios.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Chicago",
-        "addressRegion": "IL",
-        "addressCountry": "US"
-      },
-      "priceRange": "$1,500 - $4,000",
-      "areaServed": {
-        "@type": "City",
-        "name": "Chicago"
-      },
-      "serviceType": ["Web Design", "Website Development"]
-    }
-    </script>
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
-  <body class="bg-background text-text font-sans antialiased">
-    <slot />
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <Navigation />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
-
-<style is:global>
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    min-height: 100vh;
-  }
-
-  ::selection {
-    background-color: #000;
-    color: #fff;
-  }
-</style>

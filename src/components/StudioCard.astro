@@ -1,0 +1,239 @@
+---
+import Mark from './Mark.astro';
+import { email } from '../data/studio';
+---
+
+<div class="desk">
+  <button type="button" class="card-area" disabled aria-pressed="false" aria-describedby="card-details">
+    <span class="hint">
+      <svg
+        viewBox="0 0 24 24"
+        width="21"
+        height="21"
+        stroke-width="1.6"
+        stroke="currentColor"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M4 8h5V3M9 8C3 8 1.5 15 6 17.5S21 18 21 12c0-2.6-2.4-4.4-6-5.1" />
+      </svg>
+      Flip card
+    </span>
+  </button>
+  <div class="surface">
+    <span class="paper">
+      <span class="card" aria-hidden="true">
+        <span class="face front">
+          <span class="logotype">Sameer Studios</span>
+          <span class="edition">
+            Web design
+            <br />& development
+          </span>
+          <span class="signature">
+            <Mark />
+          </span>
+        </span>
+        <span class="face back">
+          <span class="signature">
+            <Mark />
+          </span>
+          <span class="city">Chicago, IL</span>
+          <span class="address">{email}</span>
+        </span>
+      </span>
+    </span>
+  </div>
+  <span class="sr-only" id="card-details">
+    Sameer Studios, Web design and development, Chicago, IL. {email}
+  </span>
+</div>
+<script>
+  const area = document.querySelector<HTMLButtonElement>('.card-area')!;
+  const paper = document.querySelector<HTMLElement>('.paper')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  area.disabled = false;
+  area.addEventListener('click', () => {
+    area.setAttribute('aria-pressed', String(area.getAttribute('aria-pressed') !== 'true'));
+  });
+  function reset() {
+    paper.style.removeProperty('--pitch');
+    paper.style.removeProperty('--yaw');
+  }
+  area.addEventListener('pointermove', (event) => {
+    if (reduced.matches || event.pointerType === 'touch') return;
+    const rect = area.getBoundingClientRect();
+    paper.style.setProperty('--pitch', (0.5 - (event.clientY - rect.top) / rect.height) * 30 + 'deg');
+    paper.style.setProperty('--yaw', ((event.clientX - rect.left) / rect.width - 0.5) * 32 + 'deg');
+  });
+  area.addEventListener('pointerleave', reset);
+  reduced.addEventListener('change', reset);
+</script>
+<style>
+  .desk {
+    container-type: inline-size;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background:
+      linear-gradient(125deg, #24221e99 6%, transparent 26% 57%, #1e1c18aa 78%),
+      linear-gradient(153deg, #948a7d, #514c46);
+    isolation: isolate;
+  }
+  .desk::before,
+  .face::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23grain)' opacity='.65' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+    opacity: 0.58;
+    mix-blend-mode: overlay;
+  }
+  .card-area {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .surface {
+    display: grid;
+    place-items: center;
+    perspective: 145cqw;
+    width: 100%;
+    aspect-ratio: 1.38;
+    color: var(--ink);
+  }
+  .card-area:focus-visible {
+    outline-color: white;
+    outline-offset: -6px;
+  }
+  .paper,
+  .card {
+    display: block;
+    transform-style: preserve-3d;
+    position: relative;
+  }
+  .paper {
+    width: 68%;
+    aspect-ratio: 1.77;
+    margin-bottom: 4%;
+    transform: rotateX(var(--pitch, 10deg)) rotateY(var(--yaw, 6deg)) rotateZ(-10deg);
+    transition: transform 380ms var(--ease);
+  }
+  .card-area:active + .surface .paper {
+    scale: 0.985;
+  }
+  .card {
+    width: 100%;
+    height: 100%;
+    transition: transform 560ms cubic-bezier(0.24, 0.64, 0.19, 1);
+  }
+  .card-area[aria-pressed='true'] + .surface .card {
+    transform: rotateY(180deg);
+  }
+  .face {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: absolute;
+    inset: 0;
+    padding: 4cqw;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0.23cqw);
+    border-radius: 0.6cqw;
+    line-height: 1.04;
+    font-size: 2.35cqw;
+    font-weight: 560;
+    text-align: left;
+    letter-spacing: -0.04em;
+    background: linear-gradient(110deg, #fffdf6, #e8e5d9);
+    box-shadow:
+      0 0.22cqw #f44304,
+      0 0.4cqw #a32a06,
+      0 0.55cqw #fc4b10,
+      0 1.2cqw 1cqw -0.3cqw #130d06b3,
+      0 3cqw 4.2cqw #10050199;
+  }
+  .face::before {
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+  }
+  .logotype {
+    font-size: 7.88cqw;
+    font-variation-settings: 'opsz' 32;
+    letter-spacing: -0.043em;
+    font-weight: 615;
+    white-space: nowrap;
+    line-height: 0.9;
+    margin-left: -0.04em;
+  }
+  .edition,
+  .address {
+    margin-top: auto;
+  }
+  .signature {
+    position: absolute;
+    width: 15%;
+    right: 4cqw;
+    bottom: 4cqw;
+    color: #fa4409;
+  }
+  .back {
+    transform: rotateY(180deg) translateZ(0.23cqw);
+    background: linear-gradient(130deg, #ff6720, #ff4307);
+  }
+  .back .signature {
+    left: 4cqw;
+    top: 4cqw;
+    width: 24%;
+    color: var(--ink);
+  }
+  .city {
+    align-self: flex-end;
+  }
+  .address {
+    font-weight: 570;
+    font-size: 4.1cqw;
+  }
+  .hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: absolute;
+    right: 3cqw;
+    bottom: 2cqw;
+    font-size: clamp(14px, 2.45cqw, 20px);
+    color: #fff;
+  }
+  .hint svg {
+    transition: transform 350ms var(--ease);
+  }
+  .card-area:hover svg {
+    transform: rotate(-40deg);
+  }
+  .card-area:disabled {
+    cursor: auto;
+  }
+  .card-area:disabled .hint {
+    display: none;
+  }
+  @media (max-width: 550px) {
+    .surface {
+      aspect-ratio: 1.14;
+    }
+    .paper {
+      width: 76%;
+      margin-bottom: 7%;
+    }
+    .hint {
+      right: 4cqw;
+      bottom: 3cqw;
+    }
+    .logotype {
+      font-size: 9cqw;
+    }
+    .face {
+      font-size: 3cqw;
+    }
+  }
+</style>

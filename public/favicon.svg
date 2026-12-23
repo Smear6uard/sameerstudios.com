@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#000"/>
-  <text x="16" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 60" fill="none" stroke="#ff4b15" stroke-width="4.3">
+  <g transform="translate(8 0) skewX(-13)">
+    <path d="M63 3H23a16.5 16.5 0 0 0 0 33h25a4.5 4.5 0 0 1 0 9H8"/>
+    <path d="M63 9H23a10.5 10.5 0 0 0 0 21h25a10.5 10.5 0 0 1 0 21H8"/>
+    <path d="M63 15H23a4.5 4.5 0 0 0 0 9h25a16.5 16.5 0 0 1 0 33H8"/>
+  </g>
 </svg>

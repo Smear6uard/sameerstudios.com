@@ -1,0 +1,115 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import KitFinder from '../../components/KitFinder.astro';
+import ProjectCover from '../../components/ProjectCover.astro';
+import Arrow from '../../components/Arrow.astro';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+const { project, next } = Astro.props;
+---
+
+<Layout
+  title={`${project.name} — Sameer Studios`}
+  description={project.intro}
+  image={`/images/${project.slug}.webp`}
+>
+  <article class="wrap">
+    <div class="page-head">
+      <a class="back" href="/work">
+        <Arrow direction="left" /> All work
+      </a>
+      <h1 class="display">{project.name}</h1>
+      <p>
+        {!project.url && <span class="concept">Studio concept · </span>}
+        {project.intro}
+      </p>
+    </div>
+    {project.url ? (
+      <a
+        class:list={['site-shot', project.slug]}
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src={`/images/${project.slug}-site.webp`}
+          width="2160"
+          height="1350"
+          alt={`Open ${project.name} in a new tab`}
+          fetchpriority="high"
+        />
+      </a>
+    ) : (
+      <KitFinder />
+    )}
+    <section class="section split">
+      <h2 class="kicker">{project.type}</h2>
+      <div class="story">
+        <p class="lead">{project.story}</p>
+        <p>{project.detail}</p>
+        {project.url && (
+          <a class="line-link" href={project.url} target="_blank" rel="noopener noreferrer">
+            Visit website <Arrow />
+          </a>
+        )}
+      </div>
+    </section>
+    <div class="next">
+      <h2 class="kicker">Next project</h2>
+      <ProjectCover project={next} />
+    </div>
+  </article>
+</Layout>
+<style>
+  .concept {
+    color: var(--muted);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+  .back:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .site-shot {
+    display: block;
+    padding: 6.5%;
+    border-radius: var(--radius);
+    background: #dcd7cf;
+  }
+  .site-shot.renaro {
+    background: #b0c0cb;
+  }
+  .site-shot img {
+    border-radius: 6px;
+    box-shadow: 0 18px 55px -20px #15151170;
+    width: 100%;
+  }
+  .story p + p {
+    font-size: clamp(18px, 1.5vw, 28px);
+    line-height: 1.45;
+    margin-top: 1.6em;
+    max-width: 54ch;
+    color: var(--muted);
+  }
+  .story a {
+    margin-top: 1.5em;
+  }
+  .next h2 {
+    margin-bottom: 1.4rem;
+  }
+  @media (max-width: 760px) {
+    .site-shot {
+      padding: 4%;
+    }
+  }
+</style>

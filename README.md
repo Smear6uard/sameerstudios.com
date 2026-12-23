@@ -10,66 +10,24 @@ Professional website for Sameer Studios LLC, built with Astro and Tailwind CSS.
 
 ## Getting Started
 
-### Prerequisites
+Use Node 22 and npm. Run these commands from the repository root.
 
-- Node.js 18+
-- npm or pnpm
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/sameerstudios.com.git
-cd sameerstudios.com
-
-# Install dependencies
-npm install
-```
-
-### Development
-
-```bash
-# Start development server
+```sh
+npm ci
 npm run dev
 ```
 
-The site will be available at `http://localhost:4321`
+Open [localhost:4321](http://localhost:4321/). For the production build, run `npm run build` and then `npm run preview`. The latter serves `dist` locally using Wrangler at [127.0.0.1:4322](http://127.0.0.1:4322/).
 
-### Build
+## Editing the site
 
-```bash
-# Create production build
-npm run build
-
-# Preview production build locally
-npm run preview
-```
-
-## Project Structure
-
-```
-sameerstudios.com/
-├── public/
-│   ├── favicon.svg
-│   └── robots.txt
-├── src/
-│   ├── components/
-│   │   ├── Navigation.astro
-│   │   ├── Hero.astro
-│   │   ├── About.astro
-│   │   ├── Products.astro
-│   │   ├── Contact.astro
-│   │   └── Footer.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       ├── index.astro
-│       ├── privacy.astro
-│       └── terms.astro
-├── astro.config.mjs
-├── tailwind.config.mjs
-└── package.json
-```
+- `src/data/studio.ts` contains the inbox, navigation, package pricing, and inclusions.
+- `src/data/projects.ts` controls the gallery, work index, and detail pages. Strata is a studio concept. Use a real URL for a published project and include the matching site screenshot in `public/images`.
+- `src/pages/work/[slug].astro` renders the case studies. Update `public/sitemap.xml` when routes change.
+- `src/layouts/Layout.astro` and `src/styles/site.css` define the shared page structure, metadata, and typography.
+- `src/components/Inquiry.astro` prepares project and audit emails locally. Visitors send the message from their email client or copy it to webmail. The site has no form storage or transactional email provider.
+- `src/components/DesignLab.astro` previews business names locally. Selecting a direction carries one draft to the contact page via session storage.
+- Images and type are served from `public/`. Inter, Anton and Shrikhand licenses are in `public/fonts/`.
 
 ## Deployment to Cloudflare Pages
 
